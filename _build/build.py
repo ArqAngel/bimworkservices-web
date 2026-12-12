@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '12'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '13'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -44,7 +44,8 @@ PAGINAS = {
     imagen='em-lineas',
     portada=('Servicios', 'Todo lo que tu equipo <em>necesita</em> para trabajar en BIM.',
              'Desde el primer diagnóstico hasta el último plano de obra. Podemos sumarnos a una etapa puntual o acompañar todo el proceso.'),
-    cuerpo=['servicios', 'disciplinas', 'proceso', 'cta']),
+    cuerpo=['servicios', 'disciplinas', 'proceso', 'cta'],
+    extras=['svc-modal']),
   'proyectos': dict(
     titulo='Proyectos — BIM WORK',
     desc='Proyectos modelados en BIM para estudios, desarrolladoras y constructoras: arquitectura, estructuras e instalaciones.',

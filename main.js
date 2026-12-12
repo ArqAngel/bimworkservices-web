@@ -2,6 +2,96 @@
    BIM WORK — contenido editable
    Cambiá estos datos y la página se actualiza sola.
    ===================================================== */
+/* Detalle de cada servicio (ventana que se abre con el "+" en la página Servicios).
+   Texto provisorio: revisalo y ajustalo a tu forma de trabajar. */
+const SERVICIOS = [
+  { t:'Implementación BIM',
+    intro:'Instalamos la metodología BIM en tu estudio, constructora o desarrolladora de forma ordenada y gradual, sin frenar la producción. No se trata solo de cambiar de software: definimos cómo se organiza la información, quién hace qué y cómo se comparte, para que el equipo trabaje con un estándar propio y sostenible en el tiempo.',
+    incluye:[
+      'Diagnóstico inicial: equipo, proyectos, herramientas y nivel de madurez BIM actual.',
+      'Definición de objetivos y usos BIM según el tipo de proyectos de la empresa.',
+      'Plan de Ejecución BIM (BEP) y estándares de nomenclatura, codificación y estructura de archivos, tomando como referencia la norma ISO 19650.',
+      'Plantilla de proyecto y biblioteca de familias con la identidad gráfica del estudio.',
+      'Definición de roles y responsabilidades (BIM manager, coordinador, modeladores).',
+      'Organización del entorno común de datos (CDE) y de los flujos de intercambio, incluido IFC.',
+      'Proyecto piloto acompañado y capacitación del equipo.'],
+    entregables:['Informe de diagnóstico', 'Plan de implementación por etapas', 'BEP y manual de estándares', 'Plantilla y biblioteca de familias'],
+    ideal:'Equipos que pasan de CAD a BIM, o que ya usan Revit pero sin un estándar común.' },
+
+  { t:'Modelado BIM',
+    intro:'Desarrollamos modelos de arquitectura, estructura e instalaciones con el nivel de desarrollo (LOD) que cada etapa necesita: desde volúmenes de anteproyecto hasta modelos de detalle para obra. El modelo es la fuente única de la documentación: planos, cortes, planillas y cómputos salen de él y se mantienen coherentes entre sí.',
+    incluye:[
+      'Modelado de arquitectura: muros, losas, carpinterías, cerramientos, terminaciones y equipamiento.',
+      'Modelado de estructura: fundaciones, columnas, vigas, losas y escaleras.',
+      'Modelado de instalaciones (MEP): sanitarias, pluviales, gas, electricidad y termomecánica.',
+      'Modelado a partir de planos CAD, PDF o relevamiento, y modelos conforme a obra (as-built).',
+      'Documentación generada desde el modelo: plantas, cortes, vistas, detalles y planillas.',
+      'Tablas de cantidades y cómputos métricos.',
+      'Niveles de desarrollo de LOD 100 a LOD 400, según el alcance acordado.'],
+    entregables:['Modelos nativos de Revit (RVT)', 'Archivos IFC para intercambio', 'Planos en PDF y DWG', 'Planillas y cómputos en Excel'],
+    ideal:'Estudios que necesitan sumar capacidad de producción, y desarrolladoras o constructoras que quieren un modelo confiable del edificio.' },
+
+  { t:'Coordinación',
+    intro:'Unimos los modelos de cada disciplina en un modelo federado y detectamos las interferencias antes de que lleguen a la obra: una viga que cruza un conducto, una cañería que atraviesa una columna, una bajada que no tiene lugar. Cada conflicto se documenta, se asigna a un responsable y se sigue hasta resolverlo.',
+    incluye:[
+      'Federación de los modelos de arquitectura, estructura e instalaciones.',
+      'Detección de interferencias (clash detection) por sistemas y por niveles.',
+      'Filtrado y priorización de conflictos para concentrarse en los que importan.',
+      'Informes de interferencias con capturas, ubicación y responsable.',
+      'Reuniones periódicas de coordinación con los equipos de cada disciplina.',
+      'Registro de incidencias y seguimiento hasta su resolución, en formato BCF cuando aplica.'],
+    entregables:['Modelo federado', 'Informes de interferencias', 'Registro de incidencias resueltas y pendientes'],
+    ideal:'Proyectos con varias disciplinas y equipos distintos, sobre todo edificios en altura y obras con instalaciones complejas.' },
+
+  { t:'Consultoría y asesoramiento',
+    intro:'Te ayudamos a tomar decisiones con información: revisamos tus modelos y procesos, detectamos qué está frenando al equipo y proponemos mejoras concretas y priorizadas. También resolvemos problemas puntuales cuando un proyecto lo necesita.',
+    incluye:[
+      'Auditoría de modelos: organización, estándares, advertencias, rendimiento y calidad de la información.',
+      'Revisión de procesos de trabajo y de intercambio entre disciplinas.',
+      'Asesoramiento en software, hardware y licencias según el tamaño y el tipo de equipo.',
+      'Estrategia de adopción BIM a mediano plazo.',
+      'Apoyo para responder requisitos BIM de clientes o licitaciones (requisitos de información, BEP).',
+      'Resolución de problemas puntuales en proyectos en curso.'],
+    entregables:['Informe de auditoría', 'Recomendaciones priorizadas', 'Hoja de ruta de mejoras'],
+    ideal:'Empresas que ya trabajan en BIM y quieren mejorar resultados, o que deben cumplir requisitos BIM de un cliente.' },
+
+  { t:'Capacitación',
+    intro:'Cursos de Revit y metodología BIM pensados para que el equipo aprenda haciendo. Siempre que se puede, trabajamos sobre un proyecto real de la empresa: cada duda es relevante y lo aprendido se aplica al día siguiente.',
+    incluye:[
+      'Revit Arquitectura, Estructura e Instalaciones (MEP), de nivel inicial a avanzado.',
+      'Modelado, familias, vistas, documentación, tablas y cómputos.',
+      'Trabajo colaborativo (worksharing) y coordinación entre disciplinas.',
+      'Fundamentos de metodología BIM: roles, estándares, BEP e intercambio IFC.',
+      'Modalidad in-company o individual, presencial o a distancia.',
+      'Programa armado según el nivel y los objetivos del equipo.'],
+    entregables:['Programa de capacitación a medida', 'Ejercicios y material de apoyo', 'Seguimiento posterior para consolidar lo aprendido'],
+    ideal:'Equipos que empiezan con Revit, o que lo usan y quieren dar el salto a flujos más avanzados.' },
+
+  { t:'Acompañamiento y colaboración',
+    intro:'Nos sumamos a tu equipo como un socio técnico, durante el proyecto o la obra. Podés contar con nosotros para resolver dudas, revisar modelos, absorber picos de trabajo o modelar en conjunto, con la continuidad de alguien que ya conoce tus proyectos y tus estándares.',
+    incluye:[
+      'Soporte técnico mensual por horas: consultas, revisiones y resolución de problemas.',
+      'Equipo extendido: modelado y documentación en conjunto en momentos de mayor carga.',
+      'Revisiones periódicas de los modelos para mantener la calidad.',
+      'Seguimiento de obra apoyado en el modelo: consultas, cambios y actualizaciones.',
+      'Mejora continua de plantillas, familias y estándares.'],
+    entregables:['Plan de horas o de acompañamiento mensual', 'Revisiones y reportes periódicos'],
+    ideal:'Equipos que ya implementaron BIM y quieren sostenerlo, o que necesitan apoyo flexible sin sumar personal fijo.' },
+
+  { t:'Datos y automatización',
+    intro:'Un modelo BIM es una base de datos del edificio. Te ayudamos a aprovecharla: extraer información útil, ordenarla y automatizar las tareas repetitivas que hoy consumen horas del equipo.',
+    incluye:[
+      'Rutinas en Dynamo para automatizar tareas de modelado y documentación.',
+      'Herramientas a medida con la API de Revit (C#).',
+      'Parámetros compartidos y organización de la información del modelo.',
+      'Extracción de datos a Excel, bases de datos o tableros (por ejemplo, Power BI).',
+      'Cómputos y planillas automáticas.',
+      'Controles de calidad automáticos del modelo.'],
+    entregables:['Scripts y herramientas listas para usar', 'Planillas y tableros de datos', 'Documentación de uso'],
+    ideal:'Equipos que repiten tareas manuales en cada proyecto, o que necesitan sacar información del modelo para presupuestos, compras o gestión.' },
+];
+
+
 const CONTACTO = {
   email: 'bimworkservices@gmail.com',
   whatsapp: 'https://wa.link/m8e1me',
@@ -148,15 +238,29 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 }), {threshold:.6});
 $$('[data-count]').forEach(el => co.observe(el));
 
-// servicios: imagen que sigue al cursor
-const sImg = $('#svcImg');
-if (sImg) {
-  const sImgEl = $('img', sImg);
-  $$('.svc').forEach(s => {
-    s.addEventListener('mouseenter', () => { sImgEl.src = s.dataset.img; sImg.classList.add('show'); });
-    s.addEventListener('mouseleave', () => sImg.classList.remove('show'));
-    s.addEventListener('mousemove', e => { sImg.style.left = (e.clientX + 190) + 'px'; sImg.style.top = e.clientY + 'px'; });
-  });
+// servicios: ventana con el detalle
+const svcM = $('#svcModal');
+function closeSvc() { if (!svcM) return; svcM.classList.remove('open'); svcM.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+if (svcM) {
+  $$('.svc .plus').forEach(b => b.addEventListener('click', () => {
+    const s = SERVICIOS[+b.dataset.svc], n = String(+b.dataset.svc + 1).padStart(2, '0');
+    $('#svcMBody').innerHTML = `
+      <span class="eyebrow">Servicio ${n}</span>
+      <h2 id="svcMTitle">${s.t}</h2>
+      <p class="svc-intro">${s.intro}</p>
+      <h4>Qué incluye</h4>
+      <ul class="svc-inc">${s.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="svc-cols">
+        <div><h4>Entregables</h4><ul class="svc-ent">${s.entregables.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div><h4>Ideal para</h4><p>${s.ideal}</p></div>
+      </div>
+      <a class="btn" href="contacto.html">Consultar por este servicio <span>→</span></a>`;
+    $('.svc-box', svcM).scrollTop = 0;
+    svcM.classList.add('open'); svcM.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+    $('#svcClose').focus();
+  }));
+  $('#svcClose').onclick = closeSvc;
+  svcM.addEventListener('click', e => { if (e.target === svcM) closeSvc(); });
 }
 
 // proyectos
@@ -229,7 +333,7 @@ if (postsEl) {
 
 // teclado
 addEventListener('keydown', e => {
-  if (e.key === 'Escape') { closeLb(); closeArt(); }
+  if (e.key === 'Escape') { closeLb(); closeArt(); closeSvc(); }
   if (lb && lb.classList.contains('open')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
 });
 

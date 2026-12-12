@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body class="pg-servicios">
 
@@ -54,52 +54,51 @@
 <section class="sec dark sec-first" id="servicios">
   <div class="wrap">
     <div class="services" id="services">
-      <article class="svc" id="s1" data-img="img/datos.jpg">
+      <article class="svc" id="s1">
         <span class="num">01</span>
         <h3>Implementación BIM</h3>
         <div><p>Diseñamos e instalamos la metodología en tu estudio o empresa: estándares, plantillas, familias, flujos de trabajo y roles. Un sistema a medida, no una receta.</p><ul><li>Plan de ejecución BEP</li><li>Plantillas</li><li>Estándares</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="0" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s2" data-img="img/torre-a-balcon.jpg">
+      <article class="svc" id="s2">
         <span class="num">02</span>
         <h3>Modelado BIM</h3>
         <div><p>Modelos de arquitectura, estructura e instalaciones con el nivel de detalle que cada etapa requiere. Documentación, cómputos y planos generados desde el modelo.</p><ul><li>Arquitectura</li><li>Estructuras</li><li>MEP</li><li>LOD 100–400</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="1" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s3" data-img="img/torre-a-mep.jpg">
+      <article class="svc" id="s3">
         <span class="num">03</span>
         <h3>Coordinación</h3>
         <div><p>Federamos las disciplinas y detectamos interferencias antes de que lleguen a obra. Menos imprevistos, menos retrabajo, menos costos ocultos.</p><ul><li>Clash detection</li><li>Modelo federado</li><li>Reuniones de coordinación</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="2" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s4" data-img="img/apolo.jpg">
+      <article class="svc" id="s4">
         <span class="num">04</span>
         <h3>Consultoría y asesoramiento</h3>
         <div><p>Auditamos modelos y procesos, resolvemos problemas puntuales y te ayudamos a tomar decisiones sobre software, equipos y estrategia de adopción.</p><ul><li>Auditoría de modelos</li><li>Estrategia</li><li>Revisión de procesos</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="3" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s5" data-img="img/capacitacion.jpg">
+      <article class="svc" id="s5">
         <span class="num">05</span>
         <h3>Capacitación</h3>
         <div><p>Cursos in-company y personalizados de Revit y BIM, pensados sobre proyectos reales del equipo. De lo básico a flujos avanzados de documentación y coordinación.</p><ul><li>Revit ARQ · EST · MEP</li><li>In-company</li><li>Individual</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="4" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s6" data-img="img/casa-mep.jpg">
+      <article class="svc" id="s6">
         <span class="num">06</span>
         <h3>Acompañamiento y colaboración</h3>
         <div><p>Nos integramos a tu equipo como un socio técnico: soporte continuo, modelado en conjunto y seguimiento durante el proyecto y la obra.</p><ul><li>Soporte mensual</li><li>Equipo extendido</li><li>Seguimiento de obra</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="5" aria-label="Ver el detalle del servicio">+</button>
       </article>
-      <article class="svc" id="s7" data-img="img/em-lineas.jpg">
+      <article class="svc" id="s7">
         <span class="num">07</span>
         <h3>Datos y automatización</h3>
         <div><p>Extraemos valor de la información del modelo: tablas, cómputos, bases de datos y rutinas que automatizan tareas repetitivas.</p><ul><li>Dynamo</li><li>Revit API · C#</li><li>BIM Data</li></ul></div>
-        <span class="plus">+</span>
+        <button class="plus" type="button" data-svc="6" aria-label="Ver el detalle del servicio">+</button>
       </article>
     </div>
   </div>
-  <div class="svc-img" id="svcImg"><img alt=""></div>
-</section>
+  </section>
 
 <!-- ============ DISCIPLINAS ============ -->
 <section class="sec">
@@ -159,7 +158,14 @@
   </div>
 </footer>
 
+<!-- detalle de servicio -->
+<div class="svc-modal" id="svcModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="svcMTitle">
+  <div class="svc-box">
+    <button class="svc-close" id="svcClose" aria-label="Cerrar">✕</button>
+    <div id="svcMBody"></div>
+  </div>
+</div>
 
-<script src="main.js?v=12"></script>
+<script src="main.js?v=13"></script>
 </body>
 </html>

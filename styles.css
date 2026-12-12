@@ -134,11 +134,9 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .svc ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .svc li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-d);border-radius:999px;padding:5px 11px;color:#bbb;transition:border-color .45s,color .45s}
 .svc:hover li{border-color:var(--line-l);color:#333}
-.svc .plus{width:40px;height:40px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-size:18px;transition:transform .5s var(--ease),border-color .45s}
-.svc:hover .plus{transform:rotate(45deg);border-color:var(--ink)}
-.svc-img{position:fixed;width:300px;aspect-ratio:4/3;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .3s,transform .4s var(--ease);overflow:hidden;border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.35)}
-.svc-img.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.svc-img img{width:100%;height:100%;object-fit:cover}
+.svc .plus{width:40px;height:40px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-size:18px;color:inherit;background:none;cursor:pointer;transition:background .35s,color .35s,border-color .45s}
+.svc:hover .plus{border-color:var(--ink)}
+.svc .plus:hover{background:var(--ink);color:#fff}
 
 /* ---------- disciplinas (split) ---------- */
 .disc{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--line-l)}
@@ -339,6 +337,27 @@ p,.lead,.article .body,.article .body li{font-family:var(--serif);font-weight:40
 footer p{font-size:16.5px!important;line-height:1.5}
 .intro-text p{font-weight:400}
 
+
+/* ---------- detalle de servicio ---------- */
+.svc-modal{position:fixed;inset:0;z-index:100;background:rgba(13,13,13,.72);backdrop-filter:blur(4px);display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.svc-modal.open{opacity:1;pointer-events:auto}
+.svc-box{position:relative;background:var(--paper);color:var(--ink);width:min(760px,100%);max-height:88vh;overflow:auto;border-radius:6px;padding:56px 56px 48px;transform:translateY(16px);transition:transform .45s var(--ease)}
+.svc-modal.open .svc-box{transform:none}
+.svc-close{position:absolute;top:18px;right:18px;width:42px;height:42px;border:1px solid var(--line-l);border-radius:50%;font-size:16px;background:none;cursor:pointer;color:var(--ink)}
+.svc-close:hover{background:var(--ink);color:#fff}
+.svc-box h2{font-family:var(--serif);font-weight:300;font-size:clamp(28px,3vw,40px);line-height:1.08;margin:14px 0 18px}
+.svc-box .svc-intro{font-size:19px;line-height:1.6;color:#333;margin-bottom:30px}
+.svc-box h4{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#777;margin-bottom:12px}
+.svc-inc{list-style:none;border-top:1px solid var(--line-l);margin-bottom:30px}
+.svc-inc li{font-family:var(--serif);font-size:17.5px;line-height:1.45;padding:11px 0 11px 26px;border-bottom:1px solid var(--line-l);position:relative}
+.svc-inc li::before{content:"—";position:absolute;left:0;color:#999}
+.svc-cols{display:grid;grid-template-columns:1fr 1fr;gap:32px;margin-bottom:34px}
+.svc-ent{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.svc-ent li{font-size:11px;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line-l);border-radius:999px;padding:6px 12px;color:#333}
+.svc-cols p{font-size:17.5px;line-height:1.5;color:#333}
+.svc-box .btn:hover{background:var(--ink);color:#fff}
+@media (max-width:680px){.svc-box{padding:52px 22px 30px;max-height:90vh}.svc-cols{grid-template-columns:1fr;gap:24px}.svc-box .svc-intro{font-size:18px}}
+
 /* ---------- reveal ---------- */
 .rv{opacity:0;transform:translateY(40px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .rv.in{opacity:1;transform:none}
@@ -362,7 +381,6 @@ footer p{font-size:16.5px!important;line-height:1.5}
   .svc>div{grid-column:2/-1;grid-row:2}
   .svc h3{grid-column:2/3}
   .svc .plus{grid-row:1;grid-column:3}
-  .svc-img{display:none}
   .process{grid-template-columns:1fr 1fr}
   .step:nth-child(3){border-left:0;padding-left:0}
   .pj,.pj.wide,.pj.half{grid-column:span 6}
