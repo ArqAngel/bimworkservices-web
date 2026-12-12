@@ -175,13 +175,66 @@ const POSTS = [
 <h2>3. Plantilla y familias</h2><p>Armá una plantilla con tus rótulos, estilos de línea, vistas y tablas. Cada hora invertida acá se recupera en cada proyecto.</p>
 <h2>4. Roles claros</h2><p>Definí quién modela, quién coordina y quién controla la calidad del modelo.</p>
 <h2>5. Medir y ajustar</h2><p>Compará tiempos y errores contra proyectos anteriores. La implementación es un proceso, no un evento.</p>` },
-  { cat:'Coordinación', fecha:'Noviembre 2026', min:5, img:'torre-a-mep',
+  { cat:'Coordinación', fecha:'Noviembre 2026', min:8, img:'blog-clash-detective',
     t:'Interferencias: el costo oculto que el modelo hace visible',
-    r:'Por qué detectar un cruce entre una viga y una cañería en el modelo vale mucho más que hacerlo en obra.',
-    body:`<p>Cada interferencia que se resuelve en obra implica demoliciones, desvíos, horas de mano de obra y, muchas veces, discusiones entre gremios.</p>
-<h2>El modelo federado</h2><p>Cuando arquitectura, estructura e instalaciones conviven en un mismo entorno, los cruces aparecen solos. La coordinación deja de depender de superponer planos a ojo.</p>
+    r:'¿Cuánto puede costarte descubrir en obra un conflicto que ya estaba oculto en tus modelos? Así coordinamos proyectos con Navisworks antes de construirlos.',
+    body:`<p>Una cañería que atraviesa una viga, un conducto que no entra en el cielorraso, un tablero sin espacio para abrir la puerta. Cada uno de esos conflictos ya estaba en los planos; la diferencia es si lo descubrís en el modelo o con la obra en marcha.</p>
+<p>La coordinación BIM con Navisworks permite revisar el proyecto antes de construirlo: se integran arquitectura, estructura e instalaciones para detectar errores, analizar recorridos y evaluar la constructibilidad. El resultado es menos retrabajo, menos cambios tardíos y menos decisiones bajo presión en obra.</p>
 <blockquote>Resolver un conflicto en el modelo cuesta minutos. En obra, días.</blockquote>
-<h2>Cómo lo hacemos</h2><ul><li>Federamos los modelos de cada disciplina.</li><li>Corremos la detección de interferencias por sistemas.</li><li>Priorizamos y asignamos cada conflicto a un responsable.</li><li>Revisamos en reuniones cortas y periódicas.</li></ul>` },
+<h2>Claves principales</h2>
+<ul><li>Coordinar antes de construir permite anticipar conflictos.</li><li>El modelo federado da una lectura global del proyecto.</li><li>La detección de interferencias reduce retrabajos costosos.</li><li>Navisworks no reemplaza el criterio del equipo: lo potencia.</li></ul>
+
+<h2>Qué es la coordinación BIM y por qué importa</h2>
+<p>Es revisar, antes de la obra, cómo interactúan las disciplinas: arquitectura, estructura, eléctrica, sanitaria, termomecánica y contra incendios. Una solución pensada para una disciplina puede afectar a otra, y un modelo coordinado lo muestra a tiempo.</p>
+<p>Requiere responsables definidos, criterios compartidos y una gestión de información ordenada, con cada archivo en una ubicación y una nomenclatura conocidas. La calidad del resultado depende de la precisión y la actualización de los modelos: un modelo incompleto da resultados erróneos aunque el análisis sea correcto.</p>
+
+<h2>Navisworks dentro del flujo BIM</h2>
+<p>Navisworks es una herramienta de Autodesk que une modelos de Revit, AutoCAD, Civil 3D, IFC y otros formatos en una sola escena. No reemplaza al software de diseño: cada disciplina sigue trabajando en su archivo original, y el coordinador BIM reúne todo en un modelo federado.</p>
+<figure><img src="img/blog-flujo-navisworks.jpg" alt="Flujo de archivos entre Revit, NWC, NWF y NWD"><figcaption>Del modelo nativo de cada disciplina al modelo federado y a la publicación para el equipo.</figcaption></figure>
+<p><strong>Ediciones</strong></p>
+<ul><li><strong>Manage:</strong> coordinación avanzada y detección de interferencias.</li><li><strong>Simulate:</strong> revisión del modelo y simulación de etapas, sin la detección completa de interferencias.</li><li><strong>Freedom:</strong> versión gratuita; solo visualiza archivos publicados.</li></ul>
+<p><strong>Formatos</strong></p>
+<ul><li><strong>NWC:</strong> caché del modelo exportado desde cada programa.</li><li><strong>NWF:</strong> guarda la composición y los vínculos; permite actualizar sin reconstruir la escena.</li><li><strong>NWD:</strong> publicación compacta con toda la información integrada, ideal para compartir una revisión cerrada.</li></ul>
+
+<h2>Detección de interferencias</h2>
+<p>Navisworks compara las geometrías de los modelos federados. Los casos típicos son conductos que cruzan vigas o columnas, cañerías sanitarias sobre bandejas eléctricas, equipos sin espacio de mantenimiento, puertas y tableros bloqueados o elementos fuera de nivel.</p>
+<ul><li><strong>Duras:</strong> dos elementos ocupan el mismo espacio físico.</li><li><strong>Blandas:</strong> un elemento invade espacios de seguridad, mantenimiento o circulación.</li><li><strong>Tolerancias:</strong> una distancia válida para una etapa puede ser insuficiente para montar o mantener.</li></ul>
+<p>No todo aviso automático es un problema real. Por eso cada hallazgo necesita revisión técnica.</p>
+<figure><img src="img/blog-clash-revision.jpg" alt="Revisión de una interferencia con nota en el modelo"><figcaption>Cada hallazgo se revisa en el modelo y se documenta con una nota clara para el responsable.</figcaption></figure>
+
+<h2>Cómo priorizar</h2>
+<p>Según el impacto económico, el riesgo de seguridad, la dificultad de resolución y el avance de obra:</p>
+<ul><li><strong>Alta:</strong> afecta la estructura, la evacuación o sistemas críticos, o está vinculada a tareas próximas.</li><li><strong>Media:</strong> requiere coordinación entre varias especialidades.</li><li><strong>Baja:</strong> sin impacto constructivo o con tolerancia aceptada.</li></ul>
+
+<h2>Clash Detective: configuración y seguimiento</h2>
+<ul><li>Elegí qué comparar (disciplinas, categorías o conjuntos de selección) y excluí vínculos o geometría auxiliar.</li><li>Definí la tolerancia según el tipo de elemento y la etapa del proyecto.</li><li>Nombrá cada prueba con claridad, por ejemplo "Estructura vs. HVAC – Nivel 02", y mantené esa lógica entre versiones.</li></ul>
+<table><thead><tr><th>Estado</th><th>Significado</th><th>Acción requerida</th></tr></thead><tbody>
+<tr><td>Nuevo</td><td>Conflicto recién detectado</td><td>Revisar y asignar responsable</td></tr>
+<tr><td>Activo</td><td>Incidencia confirmada</td><td>Proponer solución y fecha</td></tr>
+<tr><td>Revisado</td><td>Solución analizada por el equipo</td><td>Validar el impacto en otras disciplinas</td></tr>
+<tr><td>Aprobado</td><td>Respuesta aceptada</td><td>Aplicar el cambio en el modelo</td></tr>
+<tr><td>Resuelto</td><td>Conflicto corregido y comprobado</td><td>Registrar la versión verificada</td></tr>
+</tbody></table>
+<p>Cada reporte debe incluir un identificador único, la ubicación (nivel, eje o zona), una captura con marcas, los elementos y disciplinas involucrados, el responsable, la solución propuesta con fecha, el estado y la versión del modelo usada. Después de cada ajuste, volvé a correr la prueba y confirmá que el conflicto desapareció sin generar otro.</p>
+
+<h2>Modelo federado y revisión</h2>
+<p>Antes de federar, acordá unidades, coordenadas, origen, niveles, orientación y versión.</p>
+<ol><li>Creá un archivo nuevo en Navisworks Manage y anexá los modelos.</li><li>Verificá la posición de cada uno: un error de origen desplaza todo el proyecto.</li><li>Organizá la selección por disciplina, nivel y zona.</li><li>Guardá el archivo con una versión identificable.</li></ol>
+<p>Para revisar, usá puntos de vista guardados, planos de corte, secciones y mediciones, y acompañalos con notas y capturas. Controlá también el espacio de montaje y mantenimiento, no solo la geometría. Cada problema comunicado lleva imagen, descripción breve, prioridad, responsable y fecha: evitá frases vagas como "revisar instalación".</p>
+
+<h2>Planificación 4D con TimeLiner</h2>
+<p>TimeLiner vincula los objetos del modelo con las tareas del cronograma: fechas, duraciones y responsables. Para que funcione hace falta una buena nomenclatura y fechas alineadas con el contrato.</p>
+<figure><img src="img/blog-timeliner.jpg" alt="Simulación 4D de la secuencia constructiva en TimeLiner"><figcaption>Simulación de la secuencia constructiva vinculada al cronograma.</figcaption></figure>
+<p>Permite simular la secuencia constructiva, los accesos, los acopios y las áreas de izaje, y comparar alternativas según tiempo, seguridad y logística. No reemplaza al cronograma ni al análisis de producción: su aporte es mostrar relaciones visuales que una lista de tareas no muestra. Antes de cada reunión, actualizá avances, restricciones y cambios aprobados.</p>
+
+<h2>Buenas prácticas y errores frecuentes</h2>
+<ul><li>Definí un protocolo: nomenclatura (disciplina, proyecto, zona, estado, revisión), ubicación de archivos y versión vigente, adaptado a la documentación contractual y a la práctica local.</li><li>Armá una matriz de responsabilidades.</li><li>Hacé reuniones breves, con el modelo actualizado y una agenda por prioridades.</li><li>Cerrá cada caso solo después de verificarlo en el modelo federado.</li></ul>
+<p><strong>Errores a evitar:</strong> federar modelos desactualizados, ignorar las coordenadas, usar tolerancias inadecuadas, revisar solo la geometría y generar incidencias sin prioridad.</p>
+
+<h2>Cómo lo hacemos en BIM WORK</h2>
+<p>En BIM WORK coordinamos proyectos de arquitectura, estructura e instalaciones con este mismo método: federamos los modelos, corremos las pruebas por sistemas y niveles, priorizamos cada conflicto, lo asignamos a un responsable y lo seguimos hasta verificarlo resuelto. Podemos sumarnos solo a la coordinación o acompañar todo el proyecto.</p>
+<blockquote>Navisworks convierte datos en decisiones. La tecnología no reemplaza la responsabilidad profesional: la lleva al siguiente nivel.</blockquote>
+<p><a class="art-link" href="servicios.html#s3">Conocé el servicio de coordinación →</a></p>` },
   { cat:'Capacitación', fecha:'Octubre 2026', min:4, img:'capacitacion',
     t:'Aprender Revit sobre tu propio proyecto',
     r:'Por qué las capacitaciones in-company sobre proyectos reales funcionan mejor que los cursos genéricos.',

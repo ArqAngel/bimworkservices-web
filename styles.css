@@ -256,6 +256,18 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .article .body h2{font-family:var(--serif);font-weight:400;font-size:27px;margin:1.6em 0 .5em;color:var(--ink)}
 .article .body blockquote{font-family:var(--serif);font-size:24px;line-height:1.25;font-style:italic;border-left:1px solid var(--ink);padding-left:28px;margin:1.6em 0;color:var(--ink)}
 .article .body ul{padding-left:20px;margin-bottom:1.3em}
+.article .body ol{padding-left:22px;margin-bottom:1.3em}
+.article .body li{margin-bottom:.35em}
+.article .body strong{font-weight:600;color:var(--ink)}
+.article .body figure{margin:2em 0}
+.article .body figure img{width:100%;border:1px solid var(--line-l);border-radius:3px}
+.article .body figcaption{font-family:var(--sans);font-size:12px;letter-spacing:.04em;color:#777;margin-top:10px}
+.article .body table{width:100%;border-collapse:collapse;margin:1.4em 0 1.6em;font-size:16px;line-height:1.4}
+.article .body th{font-family:var(--sans);font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#777;text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--ink)}
+.article .body td{padding:11px 12px 11px 0;border-bottom:1px solid var(--line-l);vertical-align:top}
+.article .body td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.article .body .art-link{border-bottom:1px solid var(--ink);color:var(--ink)}
+@media (max-width:680px){.article .body table{font-size:14.5px}.article .body td:first-child{white-space:normal}}
 
 /* ---------- CTA + contacto ---------- */
 .cta-band{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(90px,12vw,170px) 0;text-align:center}
