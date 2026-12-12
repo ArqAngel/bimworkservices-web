@@ -12,21 +12,22 @@ const CONTACTO = {
   ciudad: 'Rosario, Santa Fe · Argentina'
 };
 
-/* Proyectos. tags: ARQ, EST, MEP, CAP. size: '' | 'wide' | 'half' | 'tall' */
+/* Proyectos. tags: ARQ, EST, MEP, CAP. size: '' | 'wide' | 'half' | 'tall'
+   dest:true = aparece en "Proyectos destacados" de la página de inicio */
 const PROYECTOS = [
-  { t:'Torre residencial', c:'Desarrollo privado', tags:['ARQ','EST','MEP'], size:'wide',
+  { dest:true, t:'Torre residencial', c:'Desarrollo privado', tags:['ARQ','EST','MEP'], size:'wide',
     d:'Modelo integral de una torre de viviendas: arquitectura, estructura e instalaciones coordinadas en un único modelo federado, con documentación ejecutiva y detalles constructivos generados desde el modelo.',
     alcance:'Modelado · Coordinación · Documentación',
     imgs:['torre-a-balcon','torre-a','torre-a-corte','torre-a-est','torre-a-mep','detalle-losa'] },
-  { t:'Iglesia Pueblo Esther', c:'Proyecto propio', tags:['ARQ'], size:'tall',
+  { dest:true, t:'Iglesia Pueblo Esther', c:'Proyecto propio', tags:['ARQ'], size:'tall',
     d:'Relevamiento y modelado arquitectónico de la iglesia y su sacristía, con vistas axonométricas y documentación de planta.',
     alcance:'Modelado · Documentación',
     imgs:['iglesia-3d','hero-iglesia'] },
-  { t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP'], size:'half',
+  { dest:true, t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP'], size:'half',
     d:'Edificio residencial entre medianeras. Modelo de arquitectura, estructura e instalaciones sanitarias con verticales y recorridos coordinados.',
     alcance:'Modelado ARQ · EST · MEP',
     imgs:['apolo','apolo-est','apolo-mep'] },
-  { t:'Oficinas Techaarg', c:'DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
+  { dest:true, t:'Oficinas Techaarg', c:'DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
     d:'Proyecto de oficinas desarrollado en colaboración con DOTT: modelo de arquitectura, implantación y documentación de instalaciones.',
     alcance:'Colaboración · Modelado · Documentación',
     imgs:['techaarg','techaarg-3d'] },
@@ -101,14 +102,14 @@ const POSTS = [
 ];
 
 /* =====================================================
-   Lógica de la página (no hace falta tocar)
+   Lógica de las páginas (no hace falta tocar)
    ===================================================== */
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const img = n => `img/${n}.jpg`;
 
 // año
-$('#year').textContent = new Date().getFullYear();
+$$('#year').forEach(e => e.textContent = new Date().getFullYear());
 
 // contacto
 (function(){
@@ -119,26 +120,21 @@ $('#year').textContent = new Date().getFullYear();
   };
   $$('[data-contact]').forEach(a => { const u = links[a.dataset.contact]; if (u) a.href = u; else a.removeAttribute('target'); });
   if (CONTACTO.email) $$('[data-fill="email"]').forEach(e => e.textContent = CONTACTO.email);
-  else $$('.c-list [data-contact="email"]').forEach(e => e.remove()); // se oculta hasta cargar el email
+  else $$('.c-list [data-contact="email"]').forEach(e => e.style.display = 'none');
   $$('[data-fill="ciudad"]').forEach(e => e.textContent = CONTACTO.ciudad);
 })();
 
-// nav
+// menú
 const nav = $('#nav');
 const onScroll = () => nav.classList.toggle('scrolled', scrollY > 40);
 addEventListener('scroll', onScroll, {passive:true}); onScroll();
 $('#burger').onclick = () => nav.classList.toggle('open');
 $$('#menu a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
-const secs = ['servicios','proyectos','nosotros','blog','contacto'].map(id => document.getElementById(id));
-const spy = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) $$('#menu a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
-}), {rootMargin:'-45% 0px -50% 0px'});
-secs.forEach(s => spy.observe(s));
 
-// marquee: duplicar para loop continuo
-const mq = $('#marquee'); mq.innerHTML += mq.innerHTML;
+// cinta de texto: duplicar para loop continuo
+const mq = $('#marquee'); if (mq) mq.innerHTML += mq.innerHTML;
 
-// reveal
+// aparición al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
 const observeReveal = root => $$('.rv', root).forEach(el => io.observe(el));
 observeReveal(document);
@@ -153,39 +149,44 @@ const co = new IntersectionObserver(es => es.forEach(e => {
 $$('[data-count]').forEach(el => co.observe(el));
 
 // servicios: imagen que sigue al cursor
-const sImg = $('#svcImg'), sImgEl = $('img', sImg);
-$$('.svc').forEach(s => {
-  s.addEventListener('mouseenter', () => { sImgEl.src = s.dataset.img; sImg.classList.add('show'); });
-  s.addEventListener('mouseleave', () => sImg.classList.remove('show'));
-  s.addEventListener('mousemove', e => { sImg.style.left = (e.clientX + 190) + 'px'; sImg.style.top = e.clientY + 'px'; });
-});
+const sImg = $('#svcImg');
+if (sImg) {
+  const sImgEl = $('img', sImg);
+  $$('.svc').forEach(s => {
+    s.addEventListener('mouseenter', () => { sImgEl.src = s.dataset.img; sImg.classList.add('show'); });
+    s.addEventListener('mouseleave', () => sImg.classList.remove('show'));
+    s.addEventListener('mousemove', e => { sImg.style.left = (e.clientX + 190) + 'px'; sImg.style.top = e.clientY + 'px'; });
+  });
+}
 
 // proyectos
 const grid = $('#projects');
-grid.innerHTML = PROYECTOS.map((p, i) => `
-  <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
-    <div class="ph"><img src="${img(p.imgs[0])}" alt="${p.t}" loading="lazy">
-      ${p.imgs.length > 1 ? `<span class="count">${p.imgs.length} imágenes</span>` : ''}
-      <span class="view">VER</span></div>
-    <div class="meta"><div><h3>${p.t}</h3><small>${p.c}</small></div>
-      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
-  </article>`).join('');
-observeReveal(grid);
-$$('#filters button').forEach(b => b.onclick = () => {
-  $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
-  const f = b.dataset.f;
-  $$('.pj').forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.tags.split(' ').includes(f)));
-});
+if (grid) {
+  const lista = PROYECTOS.map((p, i) => ({p, i})).filter(x => grid.dataset.only !== 'destacados' || x.p.dest);
+  grid.innerHTML = lista.map(({p, i}) => `
+    <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
+      <div class="ph"><img src="${img(p.imgs[0])}" alt="${p.t}" loading="lazy">
+        ${p.imgs.length > 1 ? `<span class="count">${p.imgs.length} imágenes</span>` : ''}
+        <span class="view">VER</span></div>
+      <div class="meta"><div><h3>${p.t}</h3><small>${p.c}</small></div>
+        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
+    </article>`).join('');
+  observeReveal(grid);
+  $$('#filters button').forEach(b => b.onclick = () => {
+    $$('#filters button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    $$('.pj').forEach(p => p.classList.toggle('hide', f !== 'all' && !p.dataset.tags.split(' ').includes(f)));
+  });
+}
 
-// lightbox
+// galería de proyectos (lightbox)
 const lb = $('#lb'); let cur = null, idx = 0;
 const tagName = {ARQ:'Arquitectura', EST:'Estructuras', MEP:'Instalaciones', CAP:'Capacitación'};
 function showImg(){
   const im = $('#lbImg'); im.style.opacity = 0;
   setTimeout(() => { im.src = img(cur.imgs[idx]); im.alt = cur.t; im.onload = () => im.style.opacity = 1; }, 150);
   $$('#lbThumbs button').forEach((b, j) => b.classList.toggle('on', j === idx));
-  const multi = cur.imgs.length > 1;
-  $('#lbPrev').style.display = $('#lbNext').style.display = multi ? '' : 'none';
+  $('#lbPrev').style.display = $('#lbNext').style.display = cur.imgs.length > 1 ? '' : 'none';
 }
 function openLb(i){
   cur = PROYECTOS[i]; idx = 0;
@@ -193,48 +194,51 @@ function openLb(i){
     <dl><div><dt>Disciplinas</dt><dd>${cur.tags.map(t => tagName[t]).join(' · ')}</dd></div>
     <div><dt>Alcance</dt><dd>${cur.alcance}</dd></div>
     <div><dt>Imágenes</dt><dd>${cur.imgs.length}</dd></div></dl>
-    <a href="#contacto" class="btn btn-light" style="margin-top:34px" onclick="closeLb()">Quiero algo así <span class="arr">→</span></a>`;
+    <a href="contacto.html" class="btn btn-light" style="margin-top:34px">Quiero algo así <span class="arr">→</span></a>`;
   $('#lbThumbs').innerHTML = cur.imgs.length > 1 ? cur.imgs.map((n, j) => `<button data-j="${j}"><img src="${img(n)}" alt=""></button>`).join('') : '';
   $$('#lbThumbs button').forEach(b => b.onclick = () => { idx = +b.dataset.j; showImg(); });
   showImg(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
 }
-function closeLb(){ lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
-window.closeLb = closeLb;
+function closeLb(){ if (!lb) return; lb.classList.remove('open'); lb.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
 const step = d => { idx = (idx + d + cur.imgs.length) % cur.imgs.length; showImg(); };
-grid.addEventListener('click', e => { const p = e.target.closest('.pj'); if (p) openLb(+p.dataset.i); });
-$('#lbClose').onclick = closeLb; $('#lbPrev').onclick = () => step(-1); $('#lbNext').onclick = () => step(1);
+if (lb && grid) {
+  grid.addEventListener('click', e => { const p = e.target.closest('.pj'); if (p) openLb(+p.dataset.i); });
+  $('#lbClose').onclick = closeLb; $('#lbPrev').onclick = () => step(-1); $('#lbNext').onclick = () => step(1);
+}
 
 // blog
-const art = $('#article');
-$('#posts').innerHTML = POSTS.map((p, i) => `
-  <article class="post rv ${i ? 'd' + i : ''}" data-i="${i}">
-    <div class="ph"><img src="${img(p.img)}" alt="" loading="lazy"></div>
-    <div class="pm"><b>${p.cat}</b><span>${p.fecha}</span><span>${p.min} min de lectura</span></div>
-    <h3>${p.t}</h3><p>${p.r}</p><span class="more">Leer nota</span>
-  </article>`).join('');
-observeReveal($('#posts'));
-$('#posts').addEventListener('click', e => {
-  const el = e.target.closest('.post'); if (!el) return; const p = POSTS[+el.dataset.i];
-  $('#artBody').innerHTML = `<header><div class="eyebrow">${p.cat} · ${p.fecha} · ${p.min} min</div><h1>${p.t}</h1><p class="lead">${p.r}</p></header>
-    <div class="hero-ph"><img src="${img(p.img)}" alt=""></div><div class="body">${p.body}
-    <p style="margin-top:2.5em"><a href="#contacto" class="btn btn-dark" onclick="closeArt()">¿Lo hablamos? <span class="arr">→</span></a></p></div>`;
-  art.scrollTop = 0; art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
-});
-function closeArt(){ art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
-window.closeArt = closeArt;
-$('#artClose').onclick = closeArt;
+const art = $('#article'), postsEl = $('#posts');
+function closeArt(){ if (!art) return; art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+if (postsEl) {
+  postsEl.innerHTML = POSTS.map((p, i) => `
+    <article class="post rv ${i ? 'd' + i : ''}" data-i="${i}">
+      <div class="ph"><img src="${img(p.img)}" alt="" loading="lazy"></div>
+      <div class="pm"><b>${p.cat}</b><span>${p.fecha}</span><span>${p.min} min de lectura</span></div>
+      <h3>${p.t}</h3><p>${p.r}</p><span class="more">Leer nota</span>
+    </article>`).join('');
+  observeReveal(postsEl);
+  postsEl.addEventListener('click', e => {
+    const el = e.target.closest('.post'); if (!el || !art) return; const p = POSTS[+el.dataset.i];
+    $('#artBody').innerHTML = `<header><div class="eyebrow">${p.cat} · ${p.fecha} · ${p.min} min</div><h1>${p.t}</h1><p class="lead">${p.r}</p></header>
+      <div class="hero-ph"><img src="${img(p.img)}" alt=""></div><div class="body">${p.body}
+      <p style="margin-top:2.5em"><a href="contacto.html" class="btn btn-dark">¿Lo hablamos? <span class="arr">→</span></a></p></div>`;
+    art.scrollTop = 0; art.classList.add('open'); art.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
+  });
+  $('#artClose').onclick = closeArt;
+}
 
 // teclado
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { closeLb(); closeArt(); }
-  if (lb.classList.contains('open')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
+  if (lb && lb.classList.contains('open')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
 });
 
 // formulario → se envía por el servidor (contacto.php en Hostinger).
 // Si el servidor no responde (por ejemplo, viendo la página en tu PC), abre el correo con el mensaje armado.
-$('#form').addEventListener('submit', async e => {
+const form = $('#form');
+if (form) form.addEventListener('submit', async e => {
   e.preventDefault();
-  const form = e.target, btn = $('button[type=submit]', form), note = $('.form-note', form);
+  const btn = $('button[type=submit]', form), note = $('.form-note', form);
   const f = new FormData(form);
   const intereses = f.getAll('interes').join(', ') || '—';
   const body = `Nombre: ${f.get('nombre')}\nEmpresa: ${f.get('empresa') || '—'}\nEmail: ${f.get('email')}\nMe interesa: ${intereses}\n\n${f.get('mensaje')}`;
@@ -250,3 +254,9 @@ $('#form').addEventListener('submit', async e => {
     location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Consulta web — ' + f.get('nombre'))}&body=${encodeURIComponent(body)}`;
   } finally { btn.disabled = false; btn.style.opacity = ''; }
 });
+
+// enlaces viejos de una sola página (ej: bimworkservices.com/#proyectos) → página nueva
+(function(){
+  const map = {'#servicios':'servicios.html','#proyectos':'proyectos.html','#nosotros':'nosotros.html','#blog':'blog.html','#contacto':'contacto.html'};
+  if (document.body.classList.contains('pg-index') && map[location.hash]) location.replace(map[location.hash]);
+})();
