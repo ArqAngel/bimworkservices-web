@@ -135,7 +135,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .svc li{font-size:11px;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line-d);border-radius:999px;padding:5px 11px;color:#bbb;transition:border-color .45s,color .45s}
 .svc:hover li{border-color:var(--line-l);color:#333}
 .svc .plus{width:40px;height:40px;border:1px solid var(--line-d);border-radius:50%;display:grid;place-items:center;font-size:18px;color:inherit;background:none;cursor:pointer;transition:background .35s,color .35s,border-color .45s}
-.svc:hover .plus{border-color:var(--ink)}
+.svc:hover .plus{border-color:var(--ink);color:var(--ink)}
 .svc .plus:hover{background:var(--ink);color:#fff}
 
 /* ---------- disciplinas (split) ---------- */
