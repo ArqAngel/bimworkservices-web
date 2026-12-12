@@ -102,8 +102,8 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 
 /* ---------- marquee ---------- */
 .marquee{background:var(--ink);color:#fff;border:0;overflow:hidden;padding:18px 0 22px;margin-top:-1px}
-.marquee-track{display:flex;align-items:center;gap:40px;width:max-content;animation:marq 48s linear infinite}
-.marquee span{font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.7vw,24px);font-style:italic;white-space:nowrap;color:#bdbdbd;letter-spacing:.01em}
+.marquee-track{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px}
+.marquee span{font-family:var(--serif);font-weight:300;font-size:clamp(14px,1.15vw,19px);font-style:italic;white-space:nowrap;color:#bdbdbd;letter-spacing:.01em}
 .marquee b{font-weight:300;color:#4a4a4a;font-style:normal;font-size:10px}
 @keyframes marq{to{transform:translateX(-50%)}}
 
@@ -324,6 +324,9 @@ body{animation:pageIn .6s var(--ease) both}
 .svc{scroll-margin-top:90px}
 @media (max-width:680px){
   .svc-links{grid-template-columns:1fr}
+  .marquee-track{justify-content:center;gap:6px 14px}
+  .marquee b{display:none}
+  .marquee span:not(:last-child)::after{content:" ·";color:#4a4a4a;font-style:normal}
   .svc-links a:nth-child(odd){border-right:0;padding-right:4px}
   .svc-links a:nth-child(even){padding-left:4px}
   .svc-links a:nth-child(even):hover{padding-left:14px}
