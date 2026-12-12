@@ -84,7 +84,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .grid-lines{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(100%/6) 100%}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(40px,7vh,80px)}
 .hero-foot .btn{justify-self:start}
-.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(52px,9.2vw,150px);line-height:.92;letter-spacing:-.02em}
+.hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(40px,5.4vw,86px);line-height:1.02;letter-spacing:-.005em}
 .hero h1 em{font-style:italic;color:#a8a8a8}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line span{display:block;transform:translateY(105%);animation:rise 1.2s var(--ease) forwards}
@@ -101,10 +101,10 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 
 /* ---------- marquee ---------- */
-.marquee{background:var(--ink);color:#fff;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:26px 0}
-.marquee-track{display:flex;gap:56px;width:max-content;animation:marq 38s linear infinite}
-.marquee span{font-family:var(--serif);font-size:clamp(28px,3.4vw,46px);font-style:italic;white-space:nowrap;color:#d8d8d8}
-.marquee b{font-weight:300;color:#555;font-style:normal}
+.marquee{background:var(--ink);color:#fff;border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.marquee-track{display:flex;align-items:center;gap:40px;width:max-content;animation:marq 48s linear infinite}
+.marquee span{font-family:var(--serif);font-weight:300;font-size:clamp(18px,1.7vw,24px);font-style:italic;white-space:nowrap;color:#bdbdbd;letter-spacing:.01em}
+.marquee b{font-weight:300;color:#4a4a4a;font-style:normal;font-size:10px}
 @keyframes marq{to{transform:translateX(-50%)}}
 
 /* ---------- intro / cifras ---------- */
@@ -305,7 +305,7 @@ body{animation:pageIn .6s var(--ease) both}
 .page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.28;transform:scale(1.06);animation:heroZoom 12s var(--ease) forwards}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.55) 60%,rgba(13,13,13,.35) 100%)}
 .page-hero .wrap{position:relative;z-index:2}
-.page-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,7vw,110px);line-height:.98;letter-spacing:-.02em;margin:22px 0 26px;max-width:14ch;animation:fade 1s .1s both}
+.page-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,5vw,78px);line-height:1.04;letter-spacing:-.005em;margin:22px 0 26px;max-width:16ch;animation:fade 1s .1s both}
 .page-hero h1 em{font-style:italic;color:#a8a8a8}
 .page-hero .lead{color:#bdbdbd;animation:fade 1s .3s both}
 .sec-first{padding-top:clamp(40px,6vw,80px)}
