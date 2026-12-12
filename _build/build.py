@@ -14,7 +14,7 @@ DOMINIO = 'https://bimworkservices.com/'
 def parte(nombre):
     return io.open(os.path.join(PARTES, nombre + '.html'), encoding='utf-8').read()
 
-MENU = [('servicios.html', 'Servicios'), ('proyectos.html', 'Proyectos'),
+MENU = [('index.html', 'Inicio'), ('servicios.html', 'Servicios'), ('proyectos.html', 'Proyectos'),
         ('nosotros.html', 'Nosotros'), ('blog.html', 'Blog')]
 
 def portada(eyebrow, titulo, bajada, imagen):
