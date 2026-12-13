@@ -178,8 +178,6 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .pj.tall .ph{aspect-ratio:4/3}
 .pj .ph img{width:100%;height:100%;object-fit:cover;filter:var(--img-soft);transition:filter .8s,transform 1.2s var(--ease)}
 .pj:hover .ph img{filter:var(--img-hover);transform:scale(1.045)}
-.pj .ph .view{position:absolute;right:18px;bottom:18px;width:64px;height:64px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;font-size:11pt;letter-spacing:.1em;font-weight:700;transform:scale(0);transition:transform .5s var(--ease)}
-.pj:hover .ph .view{transform:scale(1)}
 .pj .ph .count{position:absolute;left:16px;top:16px;font-size:11pt;letter-spacing:.14em;color:#fff;background:rgba(0,0,0,.55);padding:5px 10px;border-radius:999px;backdrop-filter:blur(6px)}
 
 /* ---------- lightbox ---------- */

@@ -400,8 +400,7 @@ if (grid) {
   const lista = PROYECTOS.map((p, i) => ({p, i})).filter(x => grid.dataset.only !== 'destacados' || x.p.dest);
   grid.innerHTML = lista.map(({p, i}) => `
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
-      <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy">
-        <span class="view">VER</span></div>
+      <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy"></div>
     </article>`).join('');
   observeReveal(grid);
   $$('#filters button').forEach(b => b.onclick = () => {
