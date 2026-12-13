@@ -80,6 +80,8 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .hero-img{position:absolute;inset:0}
 .hero-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.55;transform:scale(1.12);animation:heroZoom 9s cubic-bezier(.3,.5,.35,1) forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
+.hero-img img.entera{position:absolute;left:0;top:max(90px,calc(45% - 22vw));height:auto;object-fit:contain;opacity:.7;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 75%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 75%,transparent),linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent);mask-composite:intersect}
+@media (max-width:680px){.hero-img img.entera{top:130px}}
 /* el zoom arranca recién cuando la imagen terminó de cargar (main.js agrega .zoom-ok) */
 .js-zoom .hero-img img,.js-zoom .page-hero-img img{animation-play-state:paused}
 .js-zoom .hero-img img.zoom-ok,.js-zoom .page-hero-img img.zoom-ok{animation-play-state:running}
