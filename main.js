@@ -401,6 +401,7 @@ if (grid) {
   grid.innerHTML = lista.map(({p, i}) => `
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
       <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy"></div>
+      <h3 class="pj-t">${p.t}</h3>
     </article>`).join('');
   observeReveal(grid);
   $$('#filters button').forEach(b => b.onclick = () => {
