@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '25'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '26'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -131,9 +131,6 @@ def pagina(nombre, p):
 <meta property="og:image" content="{DOMINIO}img/{p['imagen']}.jpg">
 <meta property="og:locale" content="es_AR">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v={VERSION}">
 </head>
 <body class="pg-{nombre}">
