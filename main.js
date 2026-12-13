@@ -401,7 +401,6 @@ if (grid) {
   grid.innerHTML = lista.map(({p, i}) => `
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
       <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy">
-        ${p.imgs.length > 1 ? `<span class="count">${p.imgs.length} imágenes</span>` : ''}
         <span class="view">VER</span></div>
       <div class="meta"><div><h3>${p.t}</h3><small>${p.c}</small></div>
         <div class="tags">${p.tags.filter(t => DISC.includes(t)).map(t => `<span>${t}</span>`).join('')}</div></div>
