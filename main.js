@@ -402,8 +402,6 @@ if (grid) {
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
       <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy">
         <span class="view">VER</span></div>
-      <div class="meta"><div><h3>${p.t}</h3><small>${p.c}</small></div>
-        <div class="tags">${p.tags.filter(t => DISC.includes(t)).map(t => `<span>${t}</span>`).join('')}</div></div>
     </article>`).join('');
   observeReveal(grid);
   $$('#filters button').forEach(b => b.onclick = () => {
