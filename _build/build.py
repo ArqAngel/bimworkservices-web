@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '17'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '18'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -26,7 +26,7 @@ def portada(eyebrow, titulo, bajada, imagen, nombre):
     txt, href = BOTON[nombre]
     return f'''<!-- ============ PORTADA ============ -->
 <header class="page-hero">
-  <div class="page-hero-img"><img src="img/{imagen}.jpg" alt=""></div>
+  <div class="page-hero-img"><img src="img/{imagen}.jpg?v=2" alt=""></div>
   <div class="scroll-cue">SCROLL</div>
   <div class="wrap">
     <div class="eyebrow">{eyebrow}</div>
