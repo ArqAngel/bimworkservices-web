@@ -492,3 +492,10 @@ if (form) form.addEventListener('submit', async e => {
   const map = {'#servicios':'servicios.html','#proyectos':'proyectos.html','#nosotros':'nosotros.html','#blog':'blog.html','#contacto':'contacto.html'};
   if (document.body.classList.contains('pg-index') && map[location.hash]) location.replace(map[location.hash]);
 })();
+
+/* Zoom de la portada: arranca cuando la imagen grande terminó de cargar */
+document.documentElement.classList.add('js-zoom');
+document.querySelectorAll('.hero-img img, .page-hero-img img').forEach(im => {
+  const go = () => requestAnimationFrame(() => im.classList.add('zoom-ok'));
+  if (im.complete && im.naturalWidth) go(); else { im.addEventListener('load', go); im.addEventListener('error', go); }
+});

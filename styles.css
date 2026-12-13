@@ -78,8 +78,11 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 /* ---------- hero ---------- */
 .hero{min-height:100vh;min-height:100svh;background:var(--ink);color:#fff;position:relative;overflow:hidden;display:flex;align-items:flex-end}
 .hero-img{position:absolute;inset:0}
-.hero-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.55;transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:60% 50%;opacity:.55;transform:scale(1.12);animation:heroZoom 9s cubic-bezier(.3,.5,.35,1) forwards}
 @keyframes heroZoom{to{transform:scale(1)}}
+/* el zoom arranca recién cuando la imagen terminó de cargar (main.js agrega .zoom-ok) */
+.js-zoom .hero-img img,.js-zoom .page-hero-img img{animation-play-state:paused}
+.js-zoom .hero-img img.zoom-ok,.js-zoom .page-hero-img img.zoom-ok{animation-play-state:running}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 28%,rgba(13,13,13,.25) 52%,rgba(13,13,13,.75) 78%,rgba(13,13,13,.94) 92%,#0d0d0d 100%)}
 .grid-lines{position:absolute;inset:0;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 70%,transparent 100%);mask-image:linear-gradient(180deg,#000 70%,transparent 100%);background-image:linear-gradient(to right,rgba(255,255,255,.045) 1px,transparent 1px);background-size:calc(100%/6) 100%}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(40px,7vh,80px)}
@@ -313,7 +316,7 @@ body{animation:pageIn .6s var(--ease) both}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 .page-hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end}
 .page-hero-img{position:absolute;inset:0}
-.page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:var(--img-soft);transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
+.page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:var(--img-soft);transform:scale(1.12);animation:heroZoom 9s cubic-bezier(.3,.5,.35,1) forwards}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.6) 0%,rgba(13,13,13,.15) 55%,rgba(13,13,13,0) 100%),linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 28%,rgba(13,13,13,.25) 52%,rgba(13,13,13,.75) 78%,rgba(13,13,13,.94) 92%,#0d0d0d 100%)}
 .page-hero .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(40px,7vh,80px)}
 .page-hero .scroll-cue{z-index:2}
@@ -432,6 +435,9 @@ footer p{font-size:12pt!important;line-height:1.5}
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
   .hero h1 .line span{transform:none}
+  /* el zoom de la portada se mantiene aunque Windows tenga las animaciones apagadas */
+  .hero-img img,.page-hero-img img{animation:heroZoom 9s cubic-bezier(.3,.5,.35,1) forwards!important}
+  .js-zoom .hero-img img:not(.zoom-ok),.js-zoom .page-hero-img img:not(.zoom-ok){animation-play-state:paused!important}
   .hero-foot{opacity:1}
 }
 
