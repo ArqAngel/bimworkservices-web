@@ -102,65 +102,141 @@ const CONTACTO = {
   ciudad: 'Rosario, Santa Fe · Argentina'
 };
 
-/* Proyectos. tags: ARQ, EST, MEP, CAP. size: '' | 'wide' | 'half' | 'tall'
-   dest:true = aparece en "Proyectos destacados" de la página de inicio */
+/* Proyectos (importados de Behance, diciembre 2026). tags: ARQ, EST, MEP, CAP, VIV (viviendas), EDI (edificios).
+   size (solo en Inicio): '' | 'wide' | 'half' | 'tall'. Las imágenes 'bh/...' vienen de Behance. */
 const PROYECTOS = [
-  { dest:true, t:'Torre residencial', c:'Desarrollo privado', tags:['ARQ','EST','MEP'], size:'wide',
-    d:'Modelo integral de una torre de viviendas: arquitectura, estructura e instalaciones coordinadas en un único modelo federado, con documentación ejecutiva y detalles constructivos generados desde el modelo.',
+  { dest:true, t:'Torre Río Alto', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'wide',
+    d:'Modelo integral de una torre de viviendas: arquitectura, estructura e instalaciones coordinadas en un único modelo federado, con plantas, cortes y detalles generados desde el modelo.',
     alcance:'Modelado · Coordinación · Documentación',
-    imgs:['torre-a-balcon','torre-a','torre-a-corte','torre-a-est','torre-a-mep','detalle-losa'] },
-  { dest:true, t:'Iglesia Pueblo Esther', c:'Proyecto propio', tags:['ARQ'], size:'tall',
-    d:'Relevamiento y modelado arquitectónico de la iglesia y su sacristía, con vistas axonométricas y documentación de planta.',
-    alcance:'Modelado · Documentación',
-    imgs:['iglesia-3d','hero-iglesia'] },
-  { dest:true, t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP'], size:'half',
-    d:'Edificio residencial entre medianeras. Modelo de arquitectura, estructura e instalaciones sanitarias con verticales y recorridos coordinados.',
-    alcance:'Modelado ARQ · EST · MEP',
-    imgs:['apolo','apolo-est','apolo-mep'] },
-  { dest:true, t:'Oficinas Techaarg', c:'DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
-    d:'Proyecto de oficinas desarrollado en colaboración con DOTT: modelo de arquitectura, implantación y documentación de instalaciones.',
+    imgs:['bh/rio-alto-03','bh/rio-alto-01','bh/rio-alto-02','bh/rio-alto-04','bh/rio-alto-05','bh/rio-alto-06','bh/rio-alto-07','bh/rio-alto-08','bh/rio-alto-09','bh/rio-alto-10','bh/rio-alto-11','bh/rio-alto-12'] },
+  { dest:true, t:'Campanario Pueblo Esther', c:'Iglesia · Pueblo Esther, Santa Fe', tags:['ARQ'], size:'tall',
+    d:'Diseño del campanario de la iglesia de Pueblo Esther: relevamiento del edificio existente, modelo arquitectónico y documentación del proyecto.',
+    alcance:'Relevamiento · Proyecto · Documentación',
+    imgs:['bh/campanario-02','bh/campanario-01','bh/campanario-10','bh/campanario-06','bh/campanario-07','bh/campanario-08','bh/campanario-09','bh/campanario-03','bh/campanario-04','bh/campanario-05','bh/campanario-11','bh/campanario-12','bh/campanario-13','bh/campanario-14'] },
+  { dest:true, t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'half',
+    d:'Edificio residencial entre medianeras. Modelo de arquitectura, estructura e instalaciones, con detalles constructivos y documentación ejecutiva.',
+    alcance:'Modelado multidisciplinar · Detalles',
+    imgs:['bh/a25-01','bh/a25-02','bh/a25-03','bh/a25-04','bh/a25-05','bh/a25-06','bh/a25-07','bh/a25-08','bh/a25-09','bh/a25-10','bh/a25-11','bh/a25-12','bh/a25-13','bh/a25-14'] },
+  { dest:true, t:'Techaarg', c:'Nave industrial y oficinas · DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
+    d:'Nave industrial con oficinas, desarrollada en colaboración con DOTT: modelo de arquitectura, implantación y documentación de instalaciones.',
     alcance:'Colaboración · Modelado · Documentación',
-    imgs:['techaarg','techaarg-3d'] },
-  { t:'Vivienda unifamiliar', c:'Cliente privado', tags:['ARQ','EST','MEP'], size:'wide',
-    d:'Vivienda de dos plantas modelada en todas sus disciplinas: estructura metálica y de hormigón, instalaciones sanitarias y cortes que muestran la integración del proyecto.',
-    alcance:'Modelado integral · Coordinación',
-    imgs:['casa','casa-corte','casa-est','casa-mep'] },
-  { t:'Edificio Necochea', c:'Urbanic', tags:['ARQ','EST'], size:'tall',
-    d:'Torre de viviendas con modelo estructural completo de fundaciones, columnas, vigas y losas, coordinado con la arquitectura.',
+    imgs:['bh/techaarg-nave-01','bh/techaarg-nave-02'] },
+  { t:'Edificio Verona', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'',
+    d:'Torre de viviendas modelada en todas sus disciplinas: arquitectura, estructura e instalaciones sanitarias con planos de recorridos y verticales.',
+    alcance:'Modelado multidisciplinar · Documentación MEP',
+    imgs:['bh/verona-01','bh/verona-02','bh/verona-03','bh/verona-04','bh/verona-05','bh/verona-06','bh/verona-07','bh/verona-08','bh/verona-09','bh/verona-10','bh/verona-11','bh/verona-12','bh/verona-13','bh/verona-14'] },
+  { t:'Edificio Miró', c:'Edificio de oficinas', tags:['ARQ','EST','EDI'], size:'',
+    d:'Edificio de oficinas en altura: modelo de arquitectura y estructura de hormigón, con vistas interiores para revisión y documentación de plantas.',
     alcance:'Modelado ARQ + EST',
-    imgs:['necochea','necochea-axo'] },
-  { t:'Edificio de oficinas', c:'Desarrollo corporativo', tags:['EST'], size:'',
-    d:'Modelo estructural de un edificio de oficinas en altura, con vistas interiores para revisión de la estructura de hormigón.',
+    imgs:['bh/miro-01','bh/miro-02','bh/miro-03','bh/miro-04','bh/miro-05','bh/miro-06'] },
+  { t:'Edificio Noruega', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'',
+    d:'Edificio residencial con modelo de arquitectura, estructura e instalaciones, coordinado en Navisworks para detectar interferencias.',
+    alcance:'Modelado · Coordinación',
+    imgs:['bh/noruega-01','bh/noruega-02','bh/noruega-03','bh/noruega-04','bh/noruega-05','bh/noruega-06','bh/noruega-07'] },
+  { t:'Edificio Libertad', c:'Conducción técnica de arquitectura', tags:['ARQ','EDI'], size:'',
+    d:'Conducción técnica de arquitectura en un edificio con la estructura terminada: desarrollo completo de la arquitectura, definición de detalles y documentación, con seguimiento en obra.',
+    alcance:'Proyecto · Documentación · Obra',
+    imgs:['bh/libertad-04','bh/libertad-01','bh/libertad-02','bh/libertad-03','bh/libertad-05','bh/libertad-06','bh/libertad-07','bh/libertad-08','bh/libertad-09','bh/libertad-10','bh/libertad-11','bh/libertad-12'] },
+  { t:'Edificio Necochea', c:'Urbanic', tags:['EST','EDI'], size:'',
+    d:'Torre de viviendas con modelo estructural completo de fundaciones, columnas, vigas y losas, coordinado con la arquitectura.',
     alcance:'Modelado estructural',
-    imgs:['em-3d','em-lineas','em-interior'] },
-  { t:'Torre Entre Ríos', c:'M2', tags:['ARQ','EST'], size:'',
-    d:'Edificio residencial en altura. Modelo de arquitectura y estructura con visualización realista para presentación.',
-    alcance:'Modelado · Visualización',
-    imgs:['entrerios-3d','entrerios'] },
-  { t:'Edificio Ituzaingó', c:'PR', tags:['ARQ'], size:'',
-    d:'Modelo arquitectónico de edificio de viviendas con documentación de detalles de cubierta.',
+    imgs:['bh/necochea-bh-01'] },
+  { t:'Torre Entre Ríos', c:'M2', tags:['EST','EDI'], size:'',
+    d:'Edificio residencial en altura: modelo estructural completo para coordinación y documentación.',
+    alcance:'Modelado estructural',
+    imgs:['bh/entre-rios-01'] },
+  { t:'Glaaz', c:'Edificio en altura', tags:['EST','EDI'], size:'',
+    d:'Modelo estructural de un edificio en altura, con fundaciones profundas, columnas, vigas y losas.',
+    alcance:'Modelado estructural',
+    imgs:['bh/glaaz-01'] },
+  { t:'Edificio pequeño', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'',
+    d:'Edificio de pocas plantas documentado desde el modelo: plantas, cortes, planillas e instalaciones.',
     alcance:'Modelado · Documentación',
-    imgs:['hero-torre'] },
-  { t:'Forrajería', c:'ARqTEc', tags:['ARQ'], size:'half',
-    d:'Local comercial y vivienda con modelo arquitectónico completo e implantación en el terreno.',
+    imgs:['bh/edificio-pequeno-06','bh/edificio-pequeno-10','bh/edificio-pequeno-01','bh/edificio-pequeno-02','bh/edificio-pequeno-03','bh/edificio-pequeno-04','bh/edificio-pequeno-05','bh/edificio-pequeno-07','bh/edificio-pequeno-08','bh/edificio-pequeno-09','bh/edificio-pequeno-11','bh/edificio-pequeno-12'] },
+  { t:'Casa Gómez', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
+    d:'Vivienda de dos plantas: modelo arquitectónico, instalaciones sanitarias y documentación completa de plantas, cortes y vistas.',
+    alcance:'Modelado · Documentación',
+    imgs:['bh/casa-gomez-01','bh/casa-gomez-02','bh/casa-gomez-03','bh/casa-gomez-04','bh/casa-gomez-05','bh/casa-gomez-06','bh/casa-gomez-07','bh/casa-gomez-08','bh/casa-gomez-09','bh/casa-gomez-10','bh/casa-gomez-11','bh/casa-gomez-12','bh/casa-gomez-13','bh/casa-gomez-14'] },
+  { t:'Punta Chacra', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
+    d:'Vivienda en un solo nivel con documentación ejecutiva completa: plantas, cortes, detalles e instalaciones.',
+    alcance:'Modelado · Documentación ejecutiva',
+    imgs:['bh/punta-chacra-01','bh/punta-chacra-02','bh/punta-chacra-03','bh/punta-chacra-04','bh/punta-chacra-05','bh/punta-chacra-06','bh/punta-chacra-07','bh/punta-chacra-08','bh/punta-chacra-09','bh/punta-chacra-10','bh/punta-chacra-11','bh/punta-chacra-12','bh/punta-chacra-13','bh/punta-chacra-14'] },
+  { t:'Casa Echesortu', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda entre medianeras: modelo arquitectónico, despiece axonométrico y documentación de plantas y cortes.',
+    alcance:'Modelado · Documentación',
+    imgs:['bh/casa-echesortu-01','bh/casa-echesortu-02','bh/casa-echesortu-03','bh/casa-echesortu-04','bh/casa-echesortu-05','bh/casa-echesortu-06','bh/casa-echesortu-07'] },
+  { t:'Casa Martínez', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
+    d:'Documentación de arquitectura e instalaciones sanitarias de una vivienda: plantas, recorridos y esquemas.',
+    alcance:'Documentación ARQ + MEP',
+    imgs:['bh/casa-martinez-01','bh/casa-martinez-02','bh/casa-martinez-03','bh/casa-martinez-04','bh/casa-martinez-05','bh/casa-martinez-06','bh/casa-martinez-07','bh/casa-martinez-08'] },
+  { t:'Casa Roldán', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda de una planta: modelo arquitectónico con interiores, equipamiento y estudios de volumen.',
+    alcance:'Modelado · Interiores',
+    imgs:['bh/casa-roldan-01','bh/casa-roldan-02','bh/casa-roldan-03','bh/casa-roldan-04','bh/casa-roldan-05','bh/casa-roldan-06','bh/casa-roldan-07'] },
+  { t:'Casa estructura', c:'Vivienda unifamiliar', tags:['EST','VIV'], size:'',
+    d:'Modelo estructural de una vivienda: fundaciones, columnas, vigas y losas de hormigón modeladas en Revit.',
+    alcance:'Modelado estructural',
+    imgs:['bh/casa-anonima-01','bh/casa-anonima-02','bh/casa-anonima-03','bh/casa-anonima-04','bh/casa-anonima-05','bh/casa-anonima-06','bh/casa-anonima-07','bh/casa-anonima-08'] },
+  { t:'Casa Ibarlucea', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda de dos plantas con piscina: modelo arquitectónico y vistas de conjunto.',
     alcance:'Modelado arquitectónico',
-    imgs:['forrajeria-axo','forrajeria'] },
-  { t:'Departamentos Calera', c:'Proyecto propio', tags:['ARQ'], size:'half',
+    imgs:['bh/casa-ibarlucea-01','bh/casa-ibarlucea-02','bh/casa-ibarlucea-03','bh/casa-ibarlucea-04'] },
+  { t:'Panadería Gula', c:'Local comercial', tags:['ARQ'], size:'',
+    d:'Local gastronómico con producción a la vista: modelo arquitectónico, cortes fugados y plantas de equipamiento.',
+    alcance:'Modelado · Documentación',
+    imgs:['bh/panaderia-gula-01','bh/panaderia-gula-02','bh/panaderia-gula-03','bh/panaderia-gula-04','bh/panaderia-gula-05','bh/panaderia-gula-06'] },
+  { t:'Casa Lorena', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda con piscina: modelo arquitectónico e implantación en el terreno.',
+    alcance:'Modelado arquitectónico',
+    imgs:['bh/casa-lorena-01','bh/casa-lorena-02'] },
+  { t:'Casa Álvarez', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda en planta baja: modelo arquitectónico y documentación.',
+    alcance:'Modelado · Documentación',
+    imgs:['bh/casa-alvarez-01','bh/casa-alvarez-02'] },
+  { t:'Casa del Tren', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda de dos plantas: modelo arquitectónico con cortes fugados del interior.',
+    alcance:'Modelado arquitectónico',
+    imgs:['bh/casa-del-tren-01','bh/casa-del-tren-02'] },
+  { t:'Casa Roldán II', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda con piscina y galería: modelo arquitectónico e implantación.',
+    alcance:'Modelado arquitectónico',
+    imgs:['bh/casa-roldan-2-01'] },
+  { t:'Casa Javier', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
+    d:'Vivienda en terreno alargado: modelo arquitectónico e implantación.',
+    alcance:'Modelado arquitectónico',
+    imgs:['bh/casa-javier-01'] },
+  { t:'Departamentos Calera', c:'Proyecto propio', tags:['ARQ','VIV'], size:'',
     d:'Conjunto de departamentos modulares: estudio de tipologías y modelo arquitectónico.',
     alcance:'Proyecto · Modelado',
-    imgs:['eze-axo','eze'] },
+    imgs:['bh/dpto-eze-01'] },
+  { t:'Forrajería', c:'ARqTEc', tags:['ARQ'], size:'',
+    d:'Local comercial y vivienda con modelo arquitectónico completo e implantación en el terreno.',
+    alcance:'Modelado arquitectónico',
+    imgs:['bh/forrajeria-bh-01'] },
+  { t:'Consultorio Sergio', c:'Consultorio', tags:['ARQ'], size:'',
+    d:'Remodelación de un consultorio: modelo arquitectónico y planta de equipamiento.',
+    alcance:'Modelado · Documentación',
+    imgs:['bh/consultorio-sergio-01','bh/consultorio-sergio-02'] },
   { t:'Camping Juan', c:'Proyecto propio', tags:['ARQ'], size:'',
     d:'Modelo de implantación y equipamiento de un predio recreativo con pileta y áreas comunes.',
     alcance:'Modelado · Implantación',
-    imgs:['camping'] },
-  { t:'Capacitación Revit', c:'M2', tags:['CAP'], size:'',
-    d:'Capacitación in-company en Revit para el equipo técnico, trabajada sobre un proyecto real del estudio.',
-    alcance:'Capacitación in-company',
-    imgs:['capacitacion','sanitarias'] },
+    imgs:['bh/camping-juan-01'] },
+  { t:'Edificio Ituzaingó', c:'PR', tags:['ARQ','EDI'], size:'',
+    d:'Modelo arquitectónico de edificio de viviendas con documentación de detalles de cubierta.',
+    alcance:'Modelado · Documentación',
+    imgs:['hero-torre'] },
+  { t:'Vivienda unifamiliar', c:'Cliente privado', tags:['ARQ','EST','MEP','VIV'], size:'',
+    d:'Vivienda de dos plantas modelada en todas sus disciplinas: estructura metálica y de hormigón, instalaciones sanitarias y cortes que muestran la integración del proyecto.',
+    alcance:'Modelado integral · Coordinación',
+    imgs:['casa','casa-corte','casa-est','casa-mep'] },
   { t:'Instalaciones en obra', c:'Coordinación MEP', tags:['MEP'], size:'',
     d:'Modelo de instalaciones sanitarias y pluviales con recorridos en subsuelo, tanques y verticales, preparado para la coordinación en obra.',
     alcance:'Modelado MEP · Coordinación',
     imgs:['mep-interior'] },
+  { t:'Capacitación Revit', c:'M2', tags:['CAP'], size:'',
+    d:'Capacitación in-company en Revit para el equipo técnico, trabajada sobre un proyecto real del estudio.',
+    alcance:'Capacitación in-company',
+    imgs:['capacitacion','sanitarias'] },
 ];
 
 /* Blog: artículos de ejemplo. Reemplazalos por los tuyos. */
@@ -250,6 +326,8 @@ const POSTS = [
 const $ = (s, el=document) => el.querySelector(s);
 const $$ = (s, el=document) => [...el.querySelectorAll(s)];
 const img = n => `img/${n}.jpg`;
+const thumb = (n, t = 'th') => n.startsWith('bh/') ? `img/bh/${t}/${n.slice(3)}.jpg` : img(n);
+const DISC = ['ARQ','EST','MEP','CAP'];
 
 // año
 $$('#year').forEach(e => e.textContent = new Date().getFullYear());
@@ -322,11 +400,11 @@ if (grid) {
   const lista = PROYECTOS.map((p, i) => ({p, i})).filter(x => grid.dataset.only !== 'destacados' || x.p.dest);
   grid.innerHTML = lista.map(({p, i}) => `
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
-      <div class="ph"><img src="${img(p.imgs[0])}" alt="${p.t}" loading="lazy">
+      <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy">
         ${p.imgs.length > 1 ? `<span class="count">${p.imgs.length} imágenes</span>` : ''}
         <span class="view">VER</span></div>
       <div class="meta"><div><h3>${p.t}</h3><small>${p.c}</small></div>
-        <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join('')}</div></div>
+        <div class="tags">${p.tags.filter(t => DISC.includes(t)).map(t => `<span>${t}</span>`).join('')}</div></div>
     </article>`).join('');
   observeReveal(grid);
   $$('#filters button').forEach(b => b.onclick = () => {
@@ -338,7 +416,7 @@ if (grid) {
 
 // galería de proyectos (lightbox)
 const lb = $('#lb'); let cur = null, idx = 0;
-const tagName = {ARQ:'Arquitectura', EST:'Estructuras', MEP:'Instalaciones', CAP:'Capacitación'};
+const tagName = {ARQ:'Arquitectura', EST:'Estructuras', MEP:'Instalaciones', CAP:'Capacitación', VIV:'Viviendas', EDI:'Edificios'};
 function showImg(){
   const im = $('#lbImg'); im.style.opacity = 0;
   setTimeout(() => { im.src = img(cur.imgs[idx]); im.alt = cur.t; im.onload = () => im.style.opacity = 1; }, 150);
@@ -348,11 +426,11 @@ function showImg(){
 function openLb(i){
   cur = PROYECTOS[i]; idx = 0;
   $('#lbInfo').innerHTML = `<small>${cur.c}</small><h3>${cur.t}</h3><p>${cur.d}</p>
-    <dl><div><dt>Disciplinas</dt><dd>${cur.tags.map(t => tagName[t]).join(' · ')}</dd></div>
+    <dl><div><dt>Disciplinas</dt><dd>${cur.tags.filter(t => DISC.includes(t)).map(t => tagName[t]).join(' · ')}</dd></div>
     <div><dt>Alcance</dt><dd>${cur.alcance}</dd></div>
     <div><dt>Imágenes</dt><dd>${cur.imgs.length}</dd></div></dl>
     <a href="contacto.html" class="btn btn-light" style="margin-top:34px">Quiero algo así <span class="arr">→</span></a>`;
-  $('#lbThumbs').innerHTML = cur.imgs.length > 1 ? cur.imgs.map((n, j) => `<button data-j="${j}"><img src="${img(n)}" alt=""></button>`).join('') : '';
+  $('#lbThumbs').innerHTML = cur.imgs.length > 1 ? cur.imgs.map((n, j) => `<button data-j="${j}"><img src="${thumb(n, 'mini')}" alt="" loading="lazy"></button>`).join('') : '';
   $$('#lbThumbs button').forEach(b => b.onclick = () => { idx = +b.dataset.j; showImg(); });
   showImg(); lb.classList.add('open'); lb.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
 }
