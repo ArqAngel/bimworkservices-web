@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '15'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '16'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -17,16 +17,25 @@ def parte(nombre):
 MENU = [('index.html', 'Inicio'), ('servicios.html', 'Servicios'), ('proyectos.html', 'Proyectos'),
         ('nosotros.html', 'Nosotros'), ('blog.html', 'Blog')]
 
-def portada(eyebrow, titulo, bajada, imagen):
-    """Encabezado oscuro de las páginas interiores."""
+BOTON = {'servicios': ('Ver servicios', '#servicios'), 'proyectos': ('Ver proyectos', '#proyectos'),
+         'nosotros': ('Conocé el estudio', '#nosotros'), 'blog': ('Leer las notas', '#blog'),
+         'contacto': ('Escribinos', '#contacto')}
+
+def portada(eyebrow, titulo, bajada, imagen, nombre):
+    """Encabezado de las páginas interiores: pantalla completa, como el de Inicio."""
+    txt, href = BOTON[nombre]
     return f'''<!-- ============ PORTADA ============ -->
 <header class="page-hero">
   <div class="page-hero-img"><img src="img/{imagen}.jpg" alt=""></div>
   <div class="grid-lines"></div>
+  <div class="scroll-cue">SCROLL</div>
   <div class="wrap">
     <div class="eyebrow">{eyebrow}</div>
     <h1>{titulo}</h1>
-    <p class="lead">{bajada}</p>
+    <div class="hero-foot">
+      <p>{bajada}</p>
+      <a href="{href}" class="btn btn-light">{txt} <span class="arr">↓</span></a>
+    </div>
   </div>
 </header>
 '''
@@ -103,7 +112,7 @@ def pagina(nombre, p):
     url = DOMINIO + ('' if nombre == 'index' else nombre + '.html')
     cuerpo = ''
     if 'portada' in p:
-        cuerpo += portada(*p['portada'], p['imagen'])
+        cuerpo += portada(*p['portada'], p['imagen'], nombre)
     cuerpo += '\n'.join(parte(x) for x in p['cuerpo'])
     extras = '\n'.join(parte(x) for x in p.get('extras', []))
     return f'''<!DOCTYPE html>

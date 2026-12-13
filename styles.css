@@ -310,14 +310,15 @@ footer{background:var(--ink);color:#bbb;padding:90px 0 36px}
 /* ---------- páginas interiores ---------- */
 body{animation:pageIn .6s var(--ease) both}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
-.page-hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;padding:clamp(150px,20vh,210px) 0 clamp(60px,9vw,110px);border-bottom:1px solid var(--line-d)}
+.page-hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end}
 .page-hero-img{position:absolute;inset:0}
-.page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.28;transform:scale(1.06);animation:heroZoom 12s var(--ease) forwards}
-.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.92) 0%,rgba(13,13,13,.55) 60%,rgba(13,13,13,.35) 100%)}
-.page-hero .wrap{position:relative;z-index:2}
-.page-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.7vw,56px);line-height:1.04;letter-spacing:-.005em;margin:22px 0 26px;max-width:16ch;animation:fade 1s .1s both}
+.page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:var(--img-soft);transform:scale(1.08);animation:heroZoom 14s var(--ease) forwards}
+.page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.6) 0%,rgba(13,13,13,.15) 55%,rgba(13,13,13,0) 100%),linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 28%,rgba(13,13,13,.25) 52%,rgba(13,13,13,.75) 78%,rgba(13,13,13,.94) 92%,#0d0d0d 100%)}
+.page-hero .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(40px,7vh,80px)}
+.page-hero .scroll-cue{z-index:2}
+.page-hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(34px,4.1vw,64px);line-height:1.04;letter-spacing:-.005em;margin:22px 0 0;max-width:18ch;animation:fade 1s .1s both}
 .page-hero h1 em{font-style:italic;color:#a8a8a8}
-.page-hero .lead{color:#bdbdbd;animation:fade 1s .3s both}
+
 .sec-first{padding-top:clamp(40px,6vw,80px)}
 .about-lead{font-size:clamp(19px,1.5vw,22px)}
 .menu .btn.active{background:#fff;color:var(--ink)}
