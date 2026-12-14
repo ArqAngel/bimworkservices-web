@@ -96,7 +96,7 @@ def nav(actual):
   <div class="wrap">
     <a href="index.html" class="brand" aria-label="BIM WORK, inicio">
       <img src="img/logo-bw-blanco.svg" alt="">
-      <div><span>BIM WORK</span><small>BIM SERVICES</small></div>
+      <div><span>BIMWORK</span><small>BIM SERVICES</small></div>
     </a>
     <div class="menu" id="menu">
 {items}
