@@ -94,7 +94,8 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .hero h1 .line:nth-child(2) span{animation-delay:.12s}
 .hero h1 .line:nth-child(3) span{animation-delay:.24s}
 @keyframes rise{to{transform:none}}
-.hero-foot{display:grid;grid-template-columns:1fr auto;gap:40px;align-items:end;margin-top:clamp(36px,5vh,60px);opacity:0;animation:fade 1s .7s forwards}
+.hero-foot{display:grid;grid-template-columns:1fr;gap:22px;align-items:start;margin-top:clamp(18px,3vh,30px);opacity:0;animation:fade 1s .7s forwards}
+.hero-foot .btn{padding:11px 20px;gap:10px}
 @keyframes fade{to{opacity:1}}
 .hero-foot p{color:#bdbdbd;max-width:46ch}
 .hero-tags{display:flex;flex-wrap:wrap;gap:8px}
@@ -441,6 +442,14 @@ footer p{font-size:12pt!important;line-height:1.5}
 }
 
 /* botón flotante de WhatsApp */
+/* botón flotante "Hablemos", al lado del de WhatsApp */
+.talk-float{position:fixed;right:92px;bottom:32px;z-index:90;display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:999px;background:rgba(13,13,13,.78);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;border:1px solid rgba(255,255,255,.4);font-size:11pt;line-height:1.2;font-weight:600;letter-spacing:.04em;box-shadow:0 6px 20px rgba(0,0,0,.2);transition:background .3s,color .3s}
+.talk-float .arr{transition:transform .35s var(--ease)}
+.talk-float:hover{background:#fff;color:var(--ink)}
+.talk-float:hover .arr{transform:translateX(4px)}
+.pg-contacto .talk-float{display:none}
+@media (min-width:1025px){.menu .btn{display:none}}
+@media (max-width:680px){.talk-float{right:78px;bottom:23px}}
 .wa-float{position:fixed;right:22px;bottom:22px;z-index:90;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:transform .3s var(--ease),box-shadow .3s}
 .wa-float svg{width:32px;height:32px}
 .wa-float:hover{transform:scale(1.08);box-shadow:0 10px 26px rgba(0,0,0,.3)}
