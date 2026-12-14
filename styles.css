@@ -469,4 +469,4 @@ footer p{font-size:12pt!important;line-height:1.5}
 @media (max-width:390px){.talk-float .arr{display:none}.talk-float{padding:8px 12px}}
 
 /* Blog: la iglesia se ve desde arriba (cruz incluida) */
-.pg-blog .page-hero-img img{object-position:50% 0%;transform-origin:50% 0%}
+.pg-blog .page-hero-img img{object-position:50% 0%;transform-origin:50% 65%}
