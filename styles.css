@@ -120,6 +120,10 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .stat+.stat{padding-left:24px;border-left:1px solid var(--line-l)}
 .stat b{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(36px,3.8vw,56px);line-height:1}
 .stat span{font-size:11pt;color:var(--mute-l);letter-spacing:.04em}
+.stats.stats-2{grid-template-columns:1fr 1fr;margin-top:56px;border-top:1px solid var(--line-l)}
+.stats-2 .stat{padding:28px 24px 28px 0;border-left:0}
+.stats-2 .stat:nth-child(even){padding-left:28px;border-left:1px solid var(--line-l)}
+.stats-2 .stat:nth-child(n+3){border-top:1px solid var(--line-l)}
 .intro-figure{position:relative}
 .intro-figure img{width:100%;aspect-ratio:4/5;object-fit:cover;filter:var(--img-soft)}
 .intro-figure figcaption{position:absolute;left:-1px;bottom:-1px;background:var(--paper);padding:14px 20px 0 0;font-size:11pt;letter-spacing:.14em;text-transform:uppercase;color:var(--mute-l)}
