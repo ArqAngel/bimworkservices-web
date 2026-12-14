@@ -65,7 +65,7 @@ PAGINAS = {
   'nosotros': dict(
     titulo='Nosotros — BIM WORK',
     desc='BIM WORK es un equipo de arquitectura y tecnología que traduce la metodología BIM a resultados concretos.',
-    imagen='hero-torre',
+    imagen='nosotros-martinez-bn',
     portada=('Nosotros', 'Arquitectos que <em>hablan</em> BIM.',
              'Tecnología al servicio de la forma en que trabaja la gente, en el tablero y en la obra.'),
     cuerpo=['nosotros', 'clientes', 'cta']),
