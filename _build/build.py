@@ -80,7 +80,7 @@ PAGINAS = {
   'contacto': dict(
     titulo='Contacto — BIM WORK',
     desc='Contanos en qué etapa está tu equipo y armamos juntos una propuesta a medida. Rosario, Santa Fe, Argentina.',
-    imagen='forrajeria',
+    imagen='contacto-echesortu-bn',
     portada=('Contacto', 'Hablemos de <em>tu</em> proyecto.',
              'Contanos en qué etapa está tu equipo y armamos juntos una propuesta a medida.'),
     cuerpo=['contacto']),
