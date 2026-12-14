@@ -56,7 +56,7 @@ PAGINAS = {
   'servicios': dict(
     titulo='Servicios — BIM WORK',
     desc='Implementación BIM, modelado ARQ, EST y MEP, coordinación, consultoría, capacitación, acompañamiento y automatización.',
-    imagen='servicios-losa',
+    imagen='servicios-apolo',
     portada=('Servicios', 'Todo lo que tu equipo <em>necesita</em> para trabajar en BIM.',
              'Desde el primer diagnóstico hasta el último plano de obra. Podemos sumarnos a una etapa puntual o acompañar todo el proceso.'),
     cuerpo=['servicios', 'disciplinas', 'proceso', 'cta'],
