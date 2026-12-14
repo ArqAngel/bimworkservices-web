@@ -57,7 +57,7 @@ PAGINAS = {
   'proyectos': dict(
     titulo='Proyectos — BIM WORK',
     desc='Proyectos modelados en BIM para estudios, desarrolladoras y constructoras: arquitectura, estructuras e instalaciones.',
-    imagen='techaarg-3d',
+    imagen='proyectos-ibarlucea-bn',
     portada=('Proyectos', 'Obras que ya <em>existen</em> en el modelo.',
              'Una selección de trabajos para estudios, desarrolladoras y constructoras. Hacé clic en cada uno para ver más imágenes.'),
     cuerpo=['proyectos', 'clientes', 'cta'],
