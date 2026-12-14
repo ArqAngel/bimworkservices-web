@@ -72,7 +72,7 @@ PAGINAS = {
   'blog': dict(
     titulo='Blog — BIM WORK',
     desc='Ideas, guías y experiencias de proyecto para equipos que están dando el salto a BIM.',
-    imagen='necochea',
+    imagen='iglesia-3d',
     portada=('Blog', 'Notas sobre <em>BIM</em>, obra y tecnología.',
              'Ideas, guías y experiencias de proyecto para equipos que están dando el salto a BIM.'),
     cuerpo=['blog', 'cta'],
