@@ -458,3 +458,11 @@ footer p{font-size:12pt!important;line-height:1.5}
 .wa-float svg{width:32px;height:32px}
 .wa-float:hover{transform:scale(1.08);box-shadow:0 10px 26px rgba(0,0,0,.3)}
 @media (max-width:680px){.wa-float{right:16px;bottom:16px;width:52px;height:52px}.wa-float svg{width:28px;height:28px}}
+
+/* celular: "Ver servicios" alineado abajo con Hablemos y WhatsApp */
+@media (max-width:680px){
+  .hero .wrap,.page-hero .wrap{padding-bottom:19px}
+  .hero-foot .btn{padding:10px 15px;font-size:10.5pt}
+  .talk-float{padding:8px 13px;font-size:10.5pt}
+}
+@media (max-width:390px){.talk-float .arr{display:none}.talk-float{padding:8px 12px}}
