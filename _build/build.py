@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '39'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '40'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -21,12 +21,19 @@ BOTON = {'servicios': ('Ver servicios', '#servicios'), 'proyectos': ('Ver proyec
          'nosotros': ('Conocé el estudio', '#nosotros'), 'blog': ('Leer las notas', '#blog'),
          'contacto': ('Escribinos', '#contacto')}
 
+def img_portada(imagen):
+    """Si existe img/<imagen>-movil.jpg, el celular usa esa versión (más alejada)."""
+    img = f'<img src="img/{imagen}.jpg?v=2" alt="">'
+    if os.path.exists(os.path.join(RAIZ, 'img', imagen + '-movil.jpg')):
+        return f'<picture><source media="(max-width:680px)" srcset="img/{imagen}-movil.jpg?v=1">{img}</picture>'
+    return img
+
 def portada(eyebrow, titulo, bajada, imagen, nombre):
     """Encabezado de las páginas interiores: pantalla completa, como el de Inicio."""
     txt, href = BOTON[nombre]
     return f'''<!-- ============ PORTADA ============ -->
 <header class="page-hero">
-  <div class="page-hero-img"><img src="img/{imagen}.jpg?v=2" alt=""></div>
+  <div class="page-hero-img">{img_portada(imagen)}</div>
   <div class="scroll-cue">SCROLL</div>
   <div class="wrap">
     <div class="eyebrow">{eyebrow}</div>

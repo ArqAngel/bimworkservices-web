@@ -320,6 +320,7 @@ body{animation:pageIn .6s var(--ease) both}
 @keyframes pageIn{from{opacity:0}to{opacity:1}}
 .page-hero{position:relative;overflow:hidden;background:var(--ink);color:#fff;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end}
 .page-hero-img{position:absolute;inset:0}
+.page-hero-img picture{display:contents}
 .page-hero-img img{width:100%;height:100%;object-fit:cover;opacity:.5;filter:var(--img-soft);transform:scale(1.12);animation:heroZoom 9s cubic-bezier(.3,.5,.35,1) forwards}
 .page-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,13,13,.6) 0%,rgba(13,13,13,.15) 55%,rgba(13,13,13,0) 100%),linear-gradient(180deg,rgba(13,13,13,.55) 0%,rgba(13,13,13,0) 28%,rgba(13,13,13,.25) 52%,rgba(13,13,13,.75) 78%,rgba(13,13,13,.94) 92%,#0d0d0d 100%)}
 .page-hero .wrap{position:relative;z-index:2;width:100%;padding-top:130px;padding-bottom:clamp(40px,7vh,80px)}
