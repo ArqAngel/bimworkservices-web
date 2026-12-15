@@ -426,6 +426,7 @@ footer p{font-size:12pt!important;line-height:1.5}
   .step+.step{border-left:0;padding-left:0;border-top:1px solid var(--line-d)}
   .pj,.pj.wide,.pj.half,.projects-all .pj,.projects-all .pj.wide,.projects-all .pj.half{grid-column:span 12}
   .posts{grid-template-columns:1fr}
+  .clients-sec{padding-top:56px}
   .clients{grid-template-columns:repeat(2,1fr)}
   .clients div:nth-child(odd){border-left:0}
   .clients div:nth-child(n+3){border-top:1px solid var(--line-l)}
