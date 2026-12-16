@@ -180,7 +180,7 @@ const PROYECTOS = [
   { t:'Casa Ibarlucea', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
     d:'Vivienda de dos plantas con piscina: modelo arquitectónico y vistas de conjunto.',
     alcance:'Modelado arquitectónico',
-    imgs:['bh/casa-ibarlucea-01','bh/casa-ibarlucea-02','bh/casa-ibarlucea-03','bh/casa-ibarlucea-04'] },
+    imgs:['bh/casa-ibarlucea-01','bh/casa-ibarlucea-02','bh/casa-ibarlucea-03','bh/casa-ibarlucea-04','bh/casa-ibarlucea-05'] },
   { t:'Panadería Gula', c:'Local comercial', tags:['ARQ'], size:'',
     d:'Local gastronómico con producción a la vista: modelo arquitectónico, cortes fugados y plantas de equipamiento.',
     alcance:'Modelado · Documentación',
