@@ -210,6 +210,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .lb-close:hover{background:#fff;color:var(--ink)}
 
 /* ---------- clientes ---------- */
+.clients-sec{padding-top:clamp(70px,8vw,110px)}
 .clients{display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
 .clients div{padding:34px 10px;text-align:center;font-family:var(--serif);font-size:13pt;color:#8a8a8a;transition:color .4s,background .4s}
 .clients div+div{border-left:1px solid var(--line-l)}
