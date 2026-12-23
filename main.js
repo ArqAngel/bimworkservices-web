@@ -354,6 +354,8 @@ $$('#menu a').forEach(a => a.addEventListener('click', () => nav.classList.remov
 
 // cinta de texto: duplicar para loop continuo
 const mq = $('#marquee'); if (mq) mq.innerHTML += mq.innerHTML;
+/* cinta de clientes: segunda copia para que el movimiento no se corte */
+const ct = $('.clients-track'); if (ct) [...ct.children].forEach(d => { const c = d.cloneNode(true); c.setAttribute('aria-hidden','true'); ct.append(c); });
 
 // aparición al hacer scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
