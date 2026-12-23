@@ -219,8 +219,10 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .clients .logo img{display:block;height:clamp(24px,2.2vw,32px);width:auto;max-width:100%}
 .clients .logo img[src*="dott"]{height:clamp(15px,1.35vw,20px)}
 .clients .logo img[src*="grunseid"]{height:clamp(30px,2.7vw,38px)}
-.clients .logo img[src*="bauen"]{height:clamp(28px,2.4vw,34px)}
-.clients .logo span{margin-left:10px}
+.clients .logo img[src*="bauen"]{height:clamp(30px,2.7vw,38px)}
+.clients .logo{position:relative}
+.clients .logo::after{content:attr(data-nombre);position:absolute;left:0;right:0;bottom:8px;font-size:11pt;line-height:1.2;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none}
+@media (hover:hover){.clients .logo:hover::after{opacity:1}}
 
 /* ---------- nosotros ---------- */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,110px);align-items:center}
