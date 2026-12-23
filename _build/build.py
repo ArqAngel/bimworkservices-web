@@ -59,7 +59,7 @@ PAGINAS = {
     imagen='servicios-apolo',
     portada=('Servicios', 'Todo lo que tu equipo <em>necesita</em> para trabajar en BIM.',
              'Desde el primer diagnóstico hasta el último plano de obra. Podemos sumarnos a una etapa puntual o acompañar todo el proceso.'),
-    cuerpo=['servicios', 'disciplinas', 'proceso', 'cta'],
+    cuerpo=['servicios', 'disciplinas', 'proceso', 'clientes', 'cta'],
     extras=['svc-modal']),
   'proyectos': dict(
     titulo='Proyectos — BIM WORK',
