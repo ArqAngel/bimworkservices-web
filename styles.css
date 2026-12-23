@@ -211,9 +211,11 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 
 /* ---------- clientes ---------- */
 .clients-sec{padding-top:clamp(70px,8vw,110px)}
-.clients{display:grid;grid-template-columns:repeat(9,1fr);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
+.clients{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
 .clients div{padding:34px 10px;text-align:center;font-family:var(--serif);font-size:13pt;color:#8a8a8a;transition:color .4s,background .4s}
 .clients div+div{border-left:1px solid var(--line-l)}
+.clients div:nth-child(5n+1){border-left:0}
+.clients div:nth-child(n+6){border-top:1px solid var(--line-l)}
 .clients div:hover{color:var(--ink);background:var(--paper-2)}
 .clients div{display:flex;align-items:center;justify-content:center}
 .clients .logo img{display:block;height:clamp(24px,2.2vw,32px);width:auto;max-width:100%;object-fit:contain}
@@ -222,6 +224,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .clients .logo img[src*="bauen"]{height:clamp(30px,2.7vw,38px)}
 .clients .logo img[src*="bei"]{height:clamp(30px,2.7vw,38px)}
 .clients .logo img[src*="cad2"]{height:clamp(38px,3.3vw,46px)}
+.clients .logo img[src*="moretto"]{height:clamp(40px,3.6vw,50px)}
 .clients .logo img[src*="m2"]{height:clamp(20px,1.8vw,26px)}
 .clients .logo{position:relative}
 .clients .logo::after{content:attr(data-nombre);position:absolute;left:0;right:0;bottom:8px;font-size:11pt;line-height:1.2;color:var(--ink);opacity:0;transition:opacity .3s;pointer-events:none}
@@ -414,9 +417,6 @@ footer p{font-size:12pt!important;line-height:1.5}
   .process{grid-template-columns:1fr 1fr}
   .step:nth-child(3){border-left:0;padding-left:0}
   .pj,.pj.wide,.pj.half,.projects-all .pj,.projects-all .pj.wide,.projects-all .pj.half{grid-column:span 6}
-  .clients{grid-template-columns:repeat(3,1fr)}
-  .clients div:nth-child(3n+1){border-left:0}
-  .clients div:nth-child(n+4){border-top:1px solid var(--line-l)}
   .posts{grid-template-columns:1fr 1fr}
   .f-top{grid-template-columns:1fr 1fr}
   .lb{grid-template-columns:1fr;grid-template-rows:1fr auto}
@@ -435,6 +435,10 @@ footer p{font-size:12pt!important;line-height:1.5}
   .pj,.pj.wide,.pj.half,.projects-all .pj,.projects-all .pj.wide,.projects-all .pj.half{grid-column:span 12}
   .posts{grid-template-columns:1fr}
   .clients-sec{padding-top:56px}
+  .clients{grid-template-columns:repeat(2,1fr)}
+  .clients div:nth-child(n){border-left:0}
+  .clients div:nth-child(2n){border-left:1px solid var(--line-l)}
+  .clients div:nth-child(n+3){border-top:1px solid var(--line-l)}
   form .row{grid-template-columns:1fr;gap:0}
   .values{grid-template-columns:1fr}
   .f-top{grid-template-columns:1fr}
