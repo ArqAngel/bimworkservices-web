@@ -215,7 +215,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .clients div{padding:34px 10px;text-align:center;font-family:var(--serif);font-size:13pt;color:#8a8a8a;transition:color .4s,background .4s}
 .clients div+div{border-left:1px solid var(--line-l)}
 .clients div:hover{color:var(--ink);background:var(--paper-2)}
-.clients .logo{display:flex;align-items:center;justify-content:center}
+.clients div{display:flex;align-items:center;justify-content:center}
 .clients .logo img{display:block;height:clamp(24px,2.2vw,32px);width:auto;max-width:100%;object-fit:contain}
 .clients .logo img[src*="dott"]{height:clamp(15px,1.35vw,20px)}
 .clients .logo img[src*="grunseid"]{height:clamp(30px,2.7vw,38px)}
