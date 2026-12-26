@@ -3,7 +3,9 @@
    Cambiá estos datos y la página se actualiza sola.
    ===================================================== */
 /* Detalle de cada servicio (ventana que se abre con el "+" en la página Servicios).
-   Texto provisorio: revisalo y ajustalo a tu forma de trabajar. */
+   Los servicios con "desc" muestran la descripción larga (desc, difer, incluye, pasos, ideal, integra).
+   El resto usa el formato corto (intro, incluye, entregables, ideal), con texto provisorio.
+   El orden tiene que coincidir con _build/partes/servicios.html. */
 const SERVICIOS = [
   { t:'Implementación BIM',
     intro:'Instalamos la metodología BIM en tu estudio, constructora o desarrolladora de forma ordenada y gradual, sin frenar la producción. No se trata solo de cambiar de software: definimos cómo se organiza la información, quién hace qué y cómo se comparte, para que el equipo trabaje con un estándar propio y sostenible en el tiempo.',
@@ -19,29 +21,174 @@ const SERVICIOS = [
     ideal:'Equipos que pasan de CAD a BIM, o que ya usan Revit pero sin un estándar común.' },
 
   { t:'Modelado BIM',
-    intro:'Desarrollamos modelos de arquitectura, estructura e instalaciones con el nivel de desarrollo (LOD) que cada etapa necesita: desde volúmenes de anteproyecto hasta modelos de detalle para obra. El modelo es la fuente única de la documentación: planos, cortes, planillas y cómputos salen de él y se mantienen coherentes entre sí.',
+    intro:'Convertimos CAD, PDFs, papel o modelos parciales en un modelo BIM preciso, coordinado entre disciplinas y preparado para generar la información que tu proyecto necesita.',
+    desc:[
+      'Cuando la documentación de un proyecto está repartida entre planos CAD, PDFs, papel y archivos de distintos equipos, mantener una visión coherente del proyecto se vuelve cada vez más difícil. Cada modificación obliga a revisar varios documentos a la vez, y el riesgo de trabajar con información desactualizada crece con cada intercambio de archivos.',
+      'Este servicio consiste en desarrollar el modelo BIM del proyecto —arquitectura, estructura e instalaciones, según el alcance definido— a partir de la documentación disponible, sea CAD, PDF, papel o un modelo ya iniciado. El modelo se construye en función del uso que va a tener: no se trata de agregar detalle por agregar detalle, sino de generar un modelo útil, preciso y confiable, que sirva como base real para diseñar, coordinar, documentar y presupuestar.',
+      'El resultado no es un modelo “bonito” para mostrar, sino una fuente de información ordenada que tu equipo puede usar con confianza en cada etapa siguiente.'],
+    difer:[
+      ['Modelo con propósito definido', 'cada elemento se modela con el nivel de información que ese proyecto necesita, ni de más ni de menos, evitando trabajo innecesario y archivos pesados sin sentido práctico.'],
+      ['Una sola fuente confiable', 'en lugar de conciliar planos de distintas disciplinas a mano, el equipo trabaja sobre un modelo único y actualizado.'],
+      ['Base para todo lo que sigue', 'un modelo bien construido habilita coordinación, documentación, cómputos y presupuesto sin tener que rehacer trabajo en cada etapa.'],
+      ['Menos ambigüedad en obra', 'la información geométrica y de datos queda definida antes de construir, no se resuelve sobre la marcha.']],
     incluye:[
-      'Modelado de arquitectura: muros, losas, carpinterías, cerramientos, terminaciones y equipamiento.',
-      'Modelado de estructura: fundaciones, columnas, vigas, losas y escaleras.',
-      'Modelado de instalaciones (MEP): sanitarias, pluviales, gas, electricidad y termomecánica.',
-      'Modelado a partir de planos CAD, PDF o relevamiento, y modelos conforme a obra (as-built).',
-      'Documentación generada desde el modelo: plantas, cortes, vistas, detalles y planillas.',
-      'Tablas de cantidades y cómputos métricos.',
-      'Niveles de desarrollo de LOD 100 a LOD 400, según el alcance acordado.'],
-    entregables:['Modelos nativos de Revit (RVT)', 'Archivos IFC para intercambio', 'Planos en PDF y DWG', 'Planillas y cómputos en Excel'],
-    ideal:'Estudios que necesitan sumar capacidad de producción, y desarrolladoras o constructoras que quieren un modelo confiable del edificio.' },
+      'Modelado arquitectónico, estructural y de instalaciones, según el alcance acordado.',
+      'Desarrollo a partir de CAD/DWG, PDF, documentación escaneada o proyectos parcialmente modelados.',
+      'Continuación o completado de modelos BIM existentes.',
+      'Definición de nivel de desarrollo (LOD/LOI) según el uso previsto del modelo.',
+      'Coordinación básica entre disciplinas dentro del propio proceso de modelado.',
+      'Organización del modelo por disciplinas, fases o zonas según el proyecto.',
+      'Exportación en formatos estándar, incluido IFC.'],
+    pasos:[
+      ['Relevamiento', 'Recibimos y analizamos la documentación disponible: CAD, PDFs, papel o modelos existentes, para entender el estado real del proyecto.'],
+      ['Definición del alcance', 'Definimos junto con el cliente qué disciplinas se modelan, con qué nivel de información y para qué usos se va a utilizar el modelo (documentación, coordinación, cómputos, etc.).'],
+      ['Desarrollo', 'Se modela el proyecto siguiendo el alcance definido, con revisiones parciales durante el proceso para detectar desvíos a tiempo.'],
+      ['Revisión y control', 'Se verifica la calidad geométrica y de datos del modelo antes de la entrega, incluyendo consistencia entre disciplinas.'],
+      ['Entrega', 'Entrega del modelo en el formato acordado (Revit, IFC u otros), junto con un resumen del alcance modelado y sus limitaciones.']],
+    ideal:'Ideal para estudios de arquitectura y desarrolladoras que todavía trabajan con documentación en CAD y quieren pasar a un flujo BIM, para empresas que necesitan externalizar el modelado de un proyecto puntual, y para quienes tienen modelos incompletos o desactualizados que necesitan ponerse al día.',
+    integra:'El modelo desarrollado en este servicio es la base para la documentación y legajos de obra, la coordinación BIM, los cómputos y presupuestos, y cualquier automatización posterior con Dynamo. Es, en la mayoría de los casos, el punto de partida del resto del proceso.' },
+
+  { t:'Documentación y legajos de obra',
+    intro:'Generamos planos, planillas y legajo de obra directamente desde el modelo BIM, para que la documentación y el modelo nunca dejen de coincidir.',
+    desc:[
+      'Un problema habitual en los proyectos es que los planos, las planillas y el modelo terminan desincronizados: se corrige algo en un plano y esa corrección no llega al resto de la documentación, o el legajo de obra queda armado con información que ya cambió. Esto genera dudas en obra, consultas innecesarias y, en el peor de los casos, errores de ejecución.',
+      'Este servicio consiste en generar la documentación del proyecto —planos, vistas, láminas, detalles, planillas y legajo de obra— directamente a partir del modelo BIM, manteniendo una relación directa entre lo que se modela y lo que se documenta. Cuando el modelo se actualiza, la documentación puede actualizarse con el mismo criterio, sin reconstruir cada lámina desde cero.',
+      'El resultado es un legajo técnico coherente, trazable y alineado con el modelo, listo para entregar a obra o a terceros.'],
+    difer:[
+      ['Coherencia entre modelo y documentación', 'los planos y planillas se generan desde la misma fuente de información, reduciendo el riesgo de versiones contradictorias.'],
+      ['Actualización más simple', 'un cambio en el modelo se refleja en la documentación con un proceso ordenado, no rehaciendo cada lámina manualmente.'],
+      ['Legajo completo y ordenado', 'la documentación queda organizada según el uso que va a tener en obra, no como un conjunto de archivos sueltos.'],
+      ['Menos consultas en obra', 'una documentación clara y consistente reduce las dudas y los tiempos de respuesta durante la ejecución.']],
+    incluye:[
+      'Generación de plantas, cortes, vistas y detalles a partir del modelo.',
+      'Armado de láminas y carátulas según el estándar gráfico del proyecto o del cliente.',
+      'Planillas de locales, aberturas, terminaciones y otros elementos según se requiera.',
+      'Cuadros de superficies y datos generales del proyecto.',
+      'Armado de legajo de obra completo, ordenado por disciplina y etapa.',
+      'Actualización de documentación ante modificaciones del modelo.'],
+    pasos:[
+      ['Relevamiento', 'Analizamos el modelo disponible y los requisitos de documentación del proyecto: qué piezas necesita el cliente y en qué formato.'],
+      ['Definición del alcance', 'Acordamos el listado de planos, planillas y piezas del legajo, junto con el estándar gráfico a utilizar.'],
+      ['Desarrollo', 'Se generan las vistas, láminas y planillas a partir del modelo, siguiendo el estándar definido.'],
+      ['Revisión y control', 'Se verifica que la documentación sea consistente con el modelo y entre las distintas piezas del legajo.'],
+      ['Entrega', 'Entrega del legajo completo en PDF, DWG u otros formatos requeridos, organizado según las necesidades de obra.']],
+    ideal:'Ideal para estudios de arquitectura que necesitan un legajo de obra completo y ordenado, para desarrolladoras que gestionan múltiples proyectos y quieren un estándar documental consistente, y para constructoras que reciben modelos de terceros y necesitan documentación confiable para ejecutar.',
+    integra:'Este servicio se apoya directamente en el modelado BIM y se beneficia de contar con plantillas y estándares BIM definidos previamente, lo que agiliza el armado de láminas y planillas. También puede alimentarse de las revisiones de coordinación, incorporando ajustes ya resueltos antes de emitir la documentación final.' },
 
   { t:'Coordinación',
-    intro:'Unimos los modelos de cada disciplina en un modelo federado y detectamos las interferencias antes de que lleguen a la obra: una viga que cruza un conducto, una cañería que atraviesa una columna, una bajada que no tiene lugar. Cada conflicto se documenta, se asigna a un responsable y se sigue hasta resolverlo.',
+    intro:'Coordinamos arquitectura, estructura e instalaciones antes de que las inconsistencias lleguen a obra, con un proceso de revisión, asignación y seguimiento hasta el cierre de cada incidencia.',
+    desc:[
+      'Cuando cada disciplina trabaja con su propio modelo o documentación, las incompatibilidades entre arquitectura, estructura e instalaciones suelen aparecer recién en obra, cuando corregirlas ya implica demoliciones, reprocesos o negociaciones de último momento entre proyectistas.',
+      'Este servicio consiste en coordinar los modelos de las distintas disciplinas y de los distintos proyectistas involucrados, con criterios claros de revisión, prioridad y resolución. No se trata solamente de detectar cruces geométricos: cada hallazgo se clasifica, se asigna a un responsable, se discute con el equipo correspondiente y se hace seguimiento hasta que queda efectivamente resuelto.',
+      'El objetivo es que las decisiones de coordinación se tomen sobre un modelo integrado, con el cliente, los proyectistas y la dirección de obra alineados sobre el mismo criterio, en lugar de descubrir los problemas durante la construcción.'],
+    difer:[
+      ['Detección temprana', 'los conflictos entre disciplinas se identifican cuando todavía tienen bajo costo de corrección, no una vez iniciada la obra.'],
+      ['Criterio, no solo detección', 'cada incidencia se prioriza y se resuelve según su impacto real en el proyecto, sin generar listas interminables de hallazgos menores.'],
+      ['Responsables claros', 'cada problema se asigna a quien debe resolverlo, con plazos y seguimiento, evitando que quede sin dueño.'],
+      ['Trazabilidad del proceso', 'queda registro de qué se detectó, quién lo resolvió y cómo, lo que ordena la comunicación entre todas las partes.']],
     incluye:[
-      'Federación de los modelos de arquitectura, estructura e instalaciones.',
-      'Detección de interferencias (clash detection) por sistemas y por niveles.',
-      'Filtrado y priorización de conflictos para concentrarse en los que importan.',
-      'Informes de interferencias con capturas, ubicación y responsable.',
-      'Reuniones periódicas de coordinación con los equipos de cada disciplina.',
-      'Registro de incidencias y seguimiento hasta su resolución, en formato BCF cuando aplica.'],
-    entregables:['Modelo federado', 'Informes de interferencias', 'Registro de incidencias resueltas y pendientes'],
-    ideal:'Proyectos con varias disciplinas y equipos distintos, sobre todo edificios en altura y obras con instalaciones complejas.' },
+      'Coordinación entre arquitectura, estructura e instalaciones.',
+      'Integración de modelos de distintos proyectistas y equipos de modelado.',
+      'Definición de criterios de revisión y prioridad de incidencias.',
+      'Detección de interferencias geométricas y de incompatibilidades funcionales.',
+      'Asignación de incidencias a los responsables correspondientes.',
+      'Seguimiento del estado de cada hallazgo hasta su resolución.',
+      'Reportes de coordinación para cliente, proyectistas y dirección de obra.',
+      'Cierre formal de incidencias antes de avanzar a documentación final.'],
+    pasos:[
+      ['Relevamiento', 'Reunimos los modelos de las disciplinas y proyectistas involucrados y verificamos que estén en condiciones de coordinarse.'],
+      ['Definición del alcance', 'Establecemos los criterios de revisión, la periodicidad de las coordinaciones y los niveles de prioridad de las incidencias.'],
+      ['Desarrollo', 'Se ejecutan las revisiones de coordinación, se identifican los hallazgos y se asignan a los responsables.'],
+      ['Revisión y control', 'Se hace seguimiento del estado de cada incidencia y se verifica que las resoluciones aplicadas sean consistentes entre disciplinas.'],
+      ['Seguimiento', 'Se mantiene un proceso continuo de coordinación durante el desarrollo del proyecto, actualizando el estado de las incidencias en cada instancia.']],
+    ideal:'Ideal para constructoras y desarrolladoras que ya reciben modelos de distintas disciplinas pero necesitan centralizar la coordinación, para estudios de arquitectura que trabajan con múltiples proyectistas externos, y para proyectos con instalaciones complejas donde el margen de error en obra es bajo.',
+    integra:'La coordinación BIM se apoya en el modelado multidisciplinar como insumo y se ejecuta habitualmente con Navisworks como herramienta de revisión. Sus resultados impactan directamente en la documentación final y en la planificación de obra, ya que los ajustes resueltos en coordinación deben reflejarse en los planos y en la secuencia constructiva.' },
+
+  { t:'Revisión y coordinación',
+    intro:'Federamos los modelos del proyecto para revisar disciplinas, detectar interferencias y convertir cada hallazgo en una decisión con seguimiento hasta su cierre.',
+    desc:[
+      'Revisar un proyecto disciplina por disciplina, en archivos separados, hace que muchos problemas queden invisibles hasta que es tarde para resolverlos sin costo. Además, cuando las reuniones de coordinación no tienen un soporte técnico claro, terminan siendo instancias de discusión sin un registro concreto de lo que se decidió.',
+      'Este servicio permite federar los modelos de todas las disciplinas en un único entorno de revisión, generar viewpoints, documentar incidencias y sostener reuniones de coordinación con cliente, arquitectos, proyectistas y dirección de obra sobre una base visual común. También permite revisar avances de obra y, cuando corresponde, comparar versiones del modelo a lo largo del tiempo.',
+      'El valor de este servicio no está solamente en detectar una interferencia: está en convertir ese hallazgo en una decisión concreta, comunicarla con claridad a quien debe resolverla y hacer seguimiento hasta que el problema quede efectivamente cerrado.'],
+    difer:[
+      ['Un entorno común de revisión', 'todas las disciplinas se visualizan juntas, en lugar de compararse mentalmente entre archivos separados.'],
+      ['Reuniones con soporte técnico', 'las reuniones de coordinación se apoyan en viewpoints e incidencias documentadas, no en apreciaciones verbales.'],
+      ['De hallazgo a decisión', 'cada interferencia queda registrada, asignada y con seguimiento hasta su cierre, no solo detectada y anotada.'],
+      ['Comunicación más simple entre partes', 'cliente, arquitectos, BIM manager y BIM coordinator comparten el mismo material de revisión.']],
+    incluye:[
+      'Federación de modelos de todas las disciplinas.',
+      'Revisión sistemática por disciplina y por zonas del proyecto.',
+      'Detección de interferencias y generación de reportes de clash.',
+      'Creación de viewpoints para documentar hallazgos e incidencias.',
+      'Organización y facilitación de reuniones de coordinación.',
+      'Revisión de avances de obra sobre el modelo federado.',
+      'Comparación de versiones del modelo cuando el proyecto lo requiere.',
+      'Seguimiento del estado de cada incidencia hasta su resolución.'],
+    pasos:[
+      ['Relevamiento', 'Reunimos los modelos de todas las disciplinas y verificamos que estén listos para federarse.'],
+      ['Definición del alcance', 'Definimos la frecuencia de las revisiones, los participantes de las reuniones de coordinación y los criterios para clasificar incidencias.'],
+      ['Desarrollo', 'Se federan los modelos, se ejecutan las revisiones y se documentan los hallazgos mediante viewpoints.'],
+      ['Revisión y control', 'Se hace seguimiento del estado de cada incidencia y se valida que las resoluciones se apliquen en los modelos de origen.'],
+      ['Entrega', 'Entrega de reportes de coordinación, viewpoints documentados y actas de las reuniones realizadas.'],
+      ['Seguimiento', 'Se sostiene el proceso de revisión a lo largo del proyecto, incorporando nuevas versiones de los modelos a medida que avanzan.']],
+    ideal:'Ideal para proyectos con múltiples proyectistas y disciplinas que necesitan reuniones de coordinación periódicas, para clientes que quieren visibilidad directa sobre el estado de coordinación de su obra, y para equipos de dirección de obra que necesitan revisar avances contra el modelo federado.',
+    integra:'Este servicio es, en la práctica, la herramienta con la que se ejecuta la coordinación BIM descrita en el servicio anterior. Los hallazgos y decisiones registrados retroalimentan tanto el modelo como la documentación final, y pueden vincularse con el seguimiento de obra cuando el proyecto ya está en ejecución.' },
+
+  { t:'Cómputos, mediciones y presupuestos BIM',
+    intro:'Extraemos cantidades directamente del modelo y las organizamos en un presupuesto adaptado al sistema constructivo y a la metodología de tu empresa.',
+    desc:[
+      'Cuando los cómputos se hacen manualmente sobre planos, cada modificación del proyecto obliga a recalcular partidas a mano, con el riesgo de arrastrar errores de una revisión a la siguiente. Esto hace que el presupuesto quede desactualizado apenas el proyecto cambia, justo cuando más se necesita que sea confiable.',
+      'Este servicio consiste en extraer las cantidades directamente del modelo BIM, organizarlas en partidas y vincularlas con un presupuesto, siguiendo la estructura y la metodología de trabajo de cada empresa. La cadena de valor es clara: modelo, medición, presupuesto y control económico quedan conectados, en lugar de ser procesos separados que hay que reconciliar manualmente.',
+      'Cuando el proyecto cambia, las cantidades pueden actualizarse desde el modelo y trasladarse al presupuesto con un proceso ordenado, en lugar de rehacer el cómputo de punta a punta.'],
+    difer:[
+      ['Cantidades trazables', 'cada partida del presupuesto puede vincularse con los elementos del modelo que la originan, lo que facilita auditar y actualizar.'],
+      ['Presupuesto adaptado a tu empresa', 'la codificación y estructura de partidas se ajusta al sistema constructivo y a la metodología que ya usa tu equipo, no a un formato genérico.'],
+      ['Actualización más rápida ante cambios', 'una modificación del proyecto se traduce en una actualización de cantidades y presupuesto, no en un recómputo completo.'],
+      ['Mejor control económico', 'contar con mediciones confiables facilita certificaciones y seguimiento del avance económico de la obra.']],
+    incluye:[
+      'Extracción de cantidades y mediciones desde el modelo BIM.',
+      'Organización y codificación de partidas según el sistema constructivo del proyecto.',
+      'Vinculación de partidas con elementos y parámetros del modelo.',
+      'Desarrollo de presupuestos personalizados.',
+      'Mediciones para certificación de obra.',
+      'Actualización de cómputos y presupuesto ante cambios del proyecto.',
+      'Seguimiento económico del avance de obra.'],
+    pasos:[
+      ['Relevamiento', 'Analizamos el modelo disponible y la metodología de presupuestación que ya utiliza la empresa.'],
+      ['Definición del alcance', 'Definimos la estructura de partidas, la codificación y el nivel de detalle de las mediciones a extraer.'],
+      ['Desarrollo', 'Se extraen las cantidades del modelo, se organizan en partidas y se construye el presupuesto.'],
+      ['Revisión y control', 'Se verifica la consistencia entre las mediciones extraídas y el modelo, y se valida el presupuesto con el cliente.'],
+      ['Entrega', 'Entrega del presupuesto, junto con las mediciones que lo respaldan.'],
+      ['Seguimiento', 'Actualización de cómputos y presupuesto a medida que el proyecto avanza o se modifica, y soporte para certificaciones periódicas.']],
+    ideal:'Ideal para desarrolladoras y constructoras que necesitan presupuestos confiables y actualizables a lo largo del proyecto, para empresas que ya tienen su metodología de presupuestación pero quieren vincular sus mediciones directamente al modelo BIM, y para equipos de oficina técnica que necesitan reducir el tiempo dedicado a recomputar ante cada cambio.',
+    integra:'Este servicio depende directamente de contar con un modelo BIM coordinado y confiable, por lo que se integra naturalmente con el modelado multidisciplinar y la coordinación BIM. También puede beneficiarse de familias y componentes con parámetros pensados específicamente para facilitar el cómputo.' },
+
+  { t:'Familias, componentes y bibliotecas BIM',
+    intro:'Desarrollamos familias paramétricas a medida de tus productos y sistemas constructivos, para dejar de reconstruir los mismos elementos en cada proyecto.',
+    desc:[
+      'Es habitual que cada proyecto nuevo empiece con la tarea de rearmar familias que, en el fondo, ya se hicieron antes: una carpintería parecida, un sistema constructivo similar, un componente con la misma lógica pero modelado de cero otra vez. Esa repetición consume tiempo y, además, abre la puerta a inconsistencias entre proyectos.',
+      'Este servicio consiste en desarrollar familias y componentes BIM personalizados según los productos, sistemas constructivos y necesidades gráficas y de información de tu empresa, incluyendo los parámetros necesarios para que esos elementos sirvan también para cómputos y presupuestos. El trabajo no termina en el componente aislado: se piensa como parte de una biblioteca BIM organizada, pensada para reutilizarse proyecto tras proyecto.',
+      'Una biblioteca bien construida es, en la práctica, un activo de la empresa: estandariza cómo se representan los elementos y evita que cada equipo resuelva lo mismo de una manera distinta.'],
+    difer:[
+      ['Menos trabajo repetido', 'los componentes se construyen una vez, con buen nivel de parametrización, y se reutilizan en todos los proyectos que los necesiten.'],
+      ['Consistencia entre proyectos', 'los mismos productos y sistemas constructivos se representan siempre de la misma manera, sin depender de quién modeló cada archivo.'],
+      ['Familias preparadas para más que dibujar', 'los parámetros se definen pensando también en cómputos, presupuestos y planillas, no solo en la representación gráfica.'],
+      ['Biblioteca como activo de la empresa', 'el conjunto de familias queda organizado y disponible para todo el equipo, no disperso en carpetas personales.']],
+    incluye:[
+      'Desarrollo de familias paramétricas de arquitectura, estructura e instalaciones.',
+      'Modelado de componentes según productos y sistemas constructivos específicos.',
+      'Definición de parámetros para información gráfica, de cómputo y de presupuesto.',
+      'Organización de bibliotecas de familias por categoría y uso.',
+      'Ajuste de familias existentes a nuevos requerimientos.',
+      'Documentación del uso correcto de cada familia dentro del equipo.'],
+    pasos:[
+      ['Relevamiento', 'Identificamos los productos, sistemas constructivos y elementos que se repiten entre proyectos y que conviene estandarizar.'],
+      ['Definición del alcance', 'Definimos qué familias se desarrollan, qué parámetros necesitan y para qué usos (gráficos, cómputo, presupuesto) se van a emplear.'],
+      ['Desarrollo', 'Se modelan y parametrizan las familias, validando su comportamiento en distintos contextos de uso.'],
+      ['Revisión y control', 'Se prueban las familias dentro de un modelo real para verificar que funcionen correctamente en planos, cómputos y planillas.'],
+      ['Entrega', 'Entrega de la biblioteca organizada, junto con una guía breve de uso para el equipo.']],
+    ideal:'Ideal para empresas que trabajan con productos o sistemas constructivos propios y necesitan representarlos de forma estandarizada, para estudios que arman proyectos con frecuencia y quieren dejar de rehacer los mismos componentes, y para desarrolladoras con tipologías repetidas entre distintos emprendimientos.',
+    integra:'Las familias desarrolladas aquí se utilizan directamente en el modelado BIM y facilitan los cómputos y presupuestos, al traer los parámetros necesarios ya definidos. También son la base sobre la que se apoyan las plantillas y estándares BIM de la empresa.' },
 
   { t:'Consultoría y asesoramiento',
     intro:'Te ayudamos a tomar decisiones con información: revisamos tus modelos y procesos, detectamos qué está frenando al equipo y proponemos mejoras concretas y priorizadas. También resolvemos problemas puntuales cuando un proyecto lo necesita.',
@@ -310,7 +457,7 @@ const POSTS = [
 <h2>Cómo lo hacemos en BIM WORK</h2>
 <p>En BIM WORK coordinamos proyectos de arquitectura, estructura e instalaciones con este mismo método: federamos los modelos, corremos las pruebas por sistemas y niveles, priorizamos cada conflicto, lo asignamos a un responsable y lo seguimos hasta verificarlo resuelto. Podemos sumarnos solo a la coordinación o acompañar todo el proyecto.</p>
 <blockquote>Navisworks convierte datos en decisiones. La tecnología no reemplaza la responsabilidad profesional: la lleva al siguiente nivel.</blockquote>
-<p><a class="art-link" href="servicios.html#s3">Conocé el servicio de coordinación →</a></p>` },
+<p><a class="art-link" href="servicios.html#s4">Conocé el servicio de coordinación →</a></p>` },
   { cat:'Capacitación', fecha:'Octubre 2026', min:4, img:'capacitacion',
     t:'Aprender Revit sobre tu propio proyecto',
     r:'Por qué las capacitaciones in-company sobre proyectos reales funcionan mejor que los cursos genéricos.',
@@ -374,6 +521,25 @@ $$('[data-count]').forEach(el => co.observe(el));
 // servicios: ventana con el detalle
 const svcM = $('#svcModal');
 function closeSvc() { if (!svcM) return; svcM.classList.remove('open'); svcM.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
+const svcCorto = s => `
+      <h4>Qué incluye</h4>
+      <ul class="svc-inc">${s.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
+      <div class="svc-cols">
+        <div><h4>Entregables</h4><ul class="svc-ent">${s.entregables.map(x => `<li>${x}</li>`).join('')}</ul></div>
+        <div><h4>Ideal para</h4><p>${s.ideal}</p></div>
+      </div>`;
+const svcLargo = s => `
+      <div class="svc-desc">${s.desc.map(x => `<p>${x}</p>`).join('')}</div>
+      <h4>¿Qué diferencia marca?</h4>
+      <ul class="svc-inc">${s.difer.map(([a, b]) => `<li><strong>${a}:</strong> ${b}</li>`).join('')}</ul>
+      <h4>¿Qué incluye?</h4>
+      <ul class="svc-inc">${s.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
+      <h4>¿Cómo trabajamos?</h4>
+      <ol class="svc-pasos">${s.pasos.map(([a, b], i) => `<li><span>${String(i + 1).padStart(2, '0')}</span><div><strong>${a}</strong><p>${b}</p></div></li>`).join('')}</ol>
+      <div class="svc-cols">
+        <div><h4>¿Para quién es?</h4><p>${s.ideal}</p></div>
+        <div><h4>¿Cómo se integra con otros servicios?</h4><p>${s.integra}</p></div>
+      </div>`;
 if (svcM) {
   $$('.svc .plus').forEach(b => b.addEventListener('click', () => {
     const s = SERVICIOS[+b.dataset.svc], n = String(+b.dataset.svc + 1).padStart(2, '0');
@@ -381,12 +547,7 @@ if (svcM) {
       <span class="eyebrow">Servicio ${n}</span>
       <h2 id="svcMTitle">${s.t}</h2>
       <p class="svc-intro">${s.intro}</p>
-      <h4>Qué incluye</h4>
-      <ul class="svc-inc">${s.incluye.map(x => `<li>${x}</li>`).join('')}</ul>
-      <div class="svc-cols">
-        <div><h4>Entregables</h4><ul class="svc-ent">${s.entregables.map(x => `<li>${x}</li>`).join('')}</ul></div>
-        <div><h4>Ideal para</h4><p>${s.ideal}</p></div>
-      </div>
+      ${s.desc ? svcLargo(s) : svcCorto(s)}
       <a class="btn" href="contacto.html">Consultar por este servicio <span>→</span></a>`;
     $('.svc-box', svcM).scrollTop = 0;
     svcM.classList.add('open'); svcM.setAttribute('aria-hidden','false'); document.body.style.overflow = 'hidden';
