@@ -252,7 +252,7 @@ const CONTACTO = {
 /* Proyectos (importados de Behance, diciembre 2026). tags: ARQ, EST, MEP, CAP, VIV (viviendas), EDI (edificios).
    size (solo en Inicio): '' | 'wide' | 'half' | 'tall'. Las imágenes 'bh/...' vienen de Behance. */
 const PROYECTOS = [
-  { dest:true, t:'Torre Río Alto', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'wide',
+  { dest:true, t:'Torre del Río', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'wide',
     d:'Modelo integral de una torre de viviendas: arquitectura, estructura e instalaciones coordinadas en un único modelo federado, con plantas, cortes y detalles generados desde el modelo.',
     alcance:'Modelado · Coordinación · Documentación',
     imgs:['bh/rio-alto-03','bh/rio-alto-01','bh/rio-alto-02','bh/rio-alto-04','bh/rio-alto-05','bh/rio-alto-06','bh/rio-alto-07','bh/rio-alto-08','bh/rio-alto-09','bh/rio-alto-10','bh/rio-alto-11','bh/rio-alto-12'] },
