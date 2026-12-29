@@ -311,7 +311,7 @@ const PROYECTOS = [
   { t:'Casa Echesortu', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
     d:'Vivienda entre medianeras: modelo arquitectónico, despiece axonométrico y documentación de plantas y cortes.',
     alcance:'Modelado · Documentación',
-    imgs:['bh/casa-echesortu-01','bh/casa-echesortu-02','bh/casa-echesortu-03','bh/casa-echesortu-04','bh/casa-echesortu-05','bh/casa-echesortu-06','bh/casa-echesortu-07'] },
+    imgs:['bh/casa-echesortu-01','bh/casa-echesortu-02','bh/casa-echesortu-03','bh/casa-echesortu-04','bh/casa-echesortu-05','bh/casa-echesortu-06','bh/casa-echesortu-07','bh/casa-echesortu-08','bh/casa-echesortu-09','bh/casa-echesortu-10'] },
   { t:'Casa Martínez', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
     d:'Documentación de arquitectura e instalaciones sanitarias de una vivienda: plantas, recorridos y esquemas.',
     alcance:'Documentación ARQ + MEP',
