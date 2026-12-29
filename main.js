@@ -305,7 +305,7 @@ const PROYECTOS = [
     alcance:'Modelado · Documentación',
     imgs:['bh/casa-gomez-01','bh/casa-gomez-02','bh/casa-gomez-03','bh/casa-gomez-04','bh/casa-gomez-05','bh/casa-gomez-06','bh/casa-gomez-07','bh/casa-gomez-08','bh/casa-gomez-09','bh/casa-gomez-10','bh/casa-gomez-11','bh/casa-gomez-12','bh/casa-gomez-13','bh/casa-gomez-14'] },
   { t:'Punta Chacra', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
-    d:'Vivienda en un solo nivel con documentación ejecutiva completa: plantas, cortes, detalles e instalaciones.',
+    d:'Vivienda en un solo nivel con documentación ejecutiva completa: plantas, cortes, detalles e instalaciones. Trabajo realizado en colaboración con el arquitecto Juan Palumbo.',
     alcance:'Modelado · Documentación ejecutiva',
     imgs:['bh/punta-chacra-01','bh/punta-chacra-02','bh/punta-chacra-03','bh/punta-chacra-04','bh/punta-chacra-05','bh/punta-chacra-06','bh/punta-chacra-07','bh/punta-chacra-08','bh/punta-chacra-09','bh/punta-chacra-10','bh/punta-chacra-11','bh/punta-chacra-12','bh/punta-chacra-13','bh/punta-chacra-14'] },
   { t:'Casa Echesortu', c:'Vivienda unifamiliar', tags:['ARQ','VIV'], size:'',
