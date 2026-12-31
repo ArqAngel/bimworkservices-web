@@ -601,6 +601,45 @@ if (lb && grid) {
   $('#lbClose').onclick = closeLb; $('#lbPrev').onclick = () => step(-1); $('#lbNext').onclick = () => step(1);
 }
 
+// foto a pantalla completa: se pasa con el dedo (o con las flechas en PC)
+const fs = $('#fs'), fsT = $('#fsTrack'); let fsW = 0;
+const fsOpen = () => !!fs && fs.classList.contains('open');
+function fsMark(){ // número de foto y carga de la actual y las vecinas
+  $('#fsN').textContent = `${idx + 1} / ${cur.imgs.length}`;
+  [idx, idx + 1, idx - 1].forEach(j => { const im = fsT.children[j]; if (im && !im.src) im.src = img(cur.imgs[j]); });
+}
+function fsGo(j, suave){
+  idx = (j + cur.imgs.length) % cur.imgs.length; fsMark();
+  fsT.scrollTo({left: idx * fsT.clientWidth, behavior: suave ? 'smooth' : 'instant'});
+}
+function openFs(){
+  fsT.innerHTML = cur.imgs.map(() => `<img alt="${cur.t}">`).join('');
+  $('#fsN').style.display = $('#fsPrev').style.display = $('#fsNext').style.display = cur.imgs.length > 1 ? '' : 'none';
+  fs.classList.add('open'); fs.setAttribute('aria-hidden','false');
+  fsW = fsT.clientWidth; fsGo(idx); $('#fsClose').focus({preventScroll:true});
+  // en iPhone no existe la pantalla completa para fotos: queda ocupando toda la ventana
+  if (fs.requestFullscreen) fs.requestFullscreen({navigationUI:'hide'}).catch(() => {});
+}
+function closeFs(){
+  if (!fsOpen()) return;
+  fs.classList.remove('open'); fs.setAttribute('aria-hidden','true');
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  showImg(); // la ventana del proyecto queda en la última foto vista
+}
+if (fs) {
+  $('#lbImg').onclick = openFs; $('#fsClose').onclick = closeFs;
+  $('#fsPrev').onclick = () => fsGo(idx - 1, true); $('#fsNext').onclick = () => fsGo(idx + 1, true);
+  let fin; // se toma la foto recién cuando el movimiento termina
+  fsT.addEventListener('scroll', () => { clearTimeout(fin); fin = setTimeout(() => {
+    if (!fsOpen() || fsT.clientWidth !== fsW) return;
+    idx = Math.max(0, Math.min(cur.imgs.length - 1, Math.round(fsT.scrollLeft / fsW))); fsMark();
+  }, 80); }, {passive:true});
+  // al girar el celular, seguir en la misma foto
+  new ResizeObserver(() => { if (fsOpen() && fsT.clientWidth !== fsW) { fsW = fsT.clientWidth; fsGo(idx); } }).observe(fsT);
+  // el botón "atrás" de Android o Esc salen de la pantalla completa: cerrar también la foto
+  document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement) closeFs(); });
+}
+
 // blog
 const art = $('#article'), postsEl = $('#posts');
 function closeArt(){ if (!art) return; art.classList.remove('open'); art.setAttribute('aria-hidden','true'); document.body.style.overflow = ''; }
@@ -624,6 +663,7 @@ if (postsEl) {
 
 // teclado
 addEventListener('keydown', e => {
+  if (fsOpen()) { if (e.key === 'Escape') closeFs(); if (e.key === 'ArrowRight') fsGo(idx + 1, true); if (e.key === 'ArrowLeft') fsGo(idx - 1, true); return; }
   if (e.key === 'Escape') { closeLb(); closeArt(); closeSvc(); }
   if (lb && lb.classList.contains('open')) { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); }
 });
