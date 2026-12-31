@@ -212,11 +212,13 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 #lbImg{cursor:zoom-in}
 .fs{position:fixed;inset:0;z-index:200;background:#000;color:#fff;visibility:hidden;opacity:0;transition:opacity .25s,visibility .25s}
 .fs.open{visibility:visible;opacity:1}
-.fs-track{display:flex;width:100%;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior:contain;scrollbar-width:none}
-.fs-track::-webkit-scrollbar{display:none}
-.fs-s{flex:none;width:100%;height:100%;overflow:hidden;scroll-snap-align:center;scroll-snap-stop:always;touch-action:pan-x}
+/* touch-action:none = los gestos los maneja main.js; si no, el navegador bloquea el zoom con dos dedos */
+.fs,.fs-track,.fs-s{touch-action:none;overscroll-behavior:none}
+.fs{overflow:hidden}
+.fs-track{display:flex;width:100%;height:100%}
+.fs-s{flex:none;width:100%;height:100%;overflow:hidden}
 .fs-s img{width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-select:none}
-.fs.zoom .fs-s{touch-action:none;cursor:grab}
+.fs.zoom .fs-s{cursor:grab}
 .fs.zoom .fs-s:active{cursor:grabbing}
 /* fondo oscuro para que las flechas se vean también sobre fotos blancas */
 .lb-nav,.fs .lb-close{background:rgba(0,0,0,.55);border-color:rgba(255,255,255,.35)}
