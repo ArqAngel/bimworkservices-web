@@ -375,7 +375,7 @@ const PROYECTOS = [
   { t:'Hangar Depósito', c:'Depósito logístico', tags:['ARQ'], size:'',
     d:'Depósito de gran superficie con dársenas de carga, oficinas y playa de maniobras: modelo de arquitectura e implantación en el terreno, con render exterior.',
     alcance:'Modelado · Implantación · Render',
-    imgs:['bh/deposito-1-01','bh/deposito-1-02','bh/deposito-1-03'] },
+    imgs:['bh/deposito-1-01','bh/deposito-1-02'] },
   { t:'Instalaciones en obra', c:'Coordinación MEP', tags:['MEP'], size:'',
     d:'Modelo de instalaciones sanitarias y pluviales con recorridos en subsuelo, tanques y verticales, preparado para la coordinación en obra.',
     alcance:'Modelado MEP · Coordinación',
