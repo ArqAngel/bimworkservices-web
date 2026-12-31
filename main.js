@@ -604,16 +604,37 @@ if (lb && grid) {
 // foto a pantalla completa: se pasa con el dedo (o con las flechas en PC)
 const fs = $('#fs'), fsT = $('#fsTrack'); let fsW = 0;
 const fsOpen = () => !!fs && fs.classList.contains('open');
+// zoom de la foto: z = escala, zx/zy = desplazamiento en píxeles desde el centro
+const Z_MAX = 6; let z = 1, zx = 0, zy = 0;
+const zImg = () => $$('img', fsT)[idx];
+function zLim(){ // cuánto se puede correr la foto sin dejar bordes vacíos
+  const im = zImg(), W = fsT.clientWidth, H = fsT.clientHeight, nw = im.naturalWidth || W, nh = im.naturalHeight || H, k = Math.min(W / nw, H / nh) * z;
+  return [Math.max(0, (nw * k - W) / 2), Math.max(0, (nh * k - H) / 2)];
+}
+function zSet(s, x, y, suave){
+  z = Math.max(1, Math.min(Z_MAX, s)); if (z < 1.02) z = 1;
+  const [lx, ly] = zLim(), im = zImg();
+  zx = Math.max(-lx, Math.min(lx, x)); zy = Math.max(-ly, Math.min(ly, y));
+  im.style.transition = suave ? 'transform .25s' : 'none';
+  im.style.transform = z === 1 ? '' : `translate(${zx}px,${zy}px) scale(${z})`;
+  fs.classList.toggle('zoom', z > 1);
+}
+// ampliar dejando quieto el punto (cx,cy) de la pantalla
+function zAt(s, cx, cy, suave){
+  s = Math.max(1, Math.min(Z_MAX, s)); const x = cx - fsT.clientWidth / 2, y = cy - fsT.clientHeight / 2;
+  zSet(s, x - (x - zx) * s / z, y - (y - zy) * s / z, suave);
+}
+function zReset(){ if (z > 1) zSet(1, 0, 0); }
 function fsMark(){ // número de foto y carga de la actual y las vecinas
   $('#fsN').textContent = `${idx + 1} / ${cur.imgs.length}`;
-  [idx, idx + 1, idx - 1].forEach(j => { const im = fsT.children[j]; if (im && !im.src) im.src = img(cur.imgs[j]); });
+  [idx, idx + 1, idx - 1].forEach(j => { const im = $$('img', fsT)[j]; if (im && !im.src) im.src = img(cur.imgs[j]); });
 }
 function fsGo(j, suave){
-  idx = (j + cur.imgs.length) % cur.imgs.length; fsMark();
+  zReset(); idx = (j + cur.imgs.length) % cur.imgs.length; fsMark();
   fsT.scrollTo({left: idx * fsT.clientWidth, behavior: suave ? 'smooth' : 'instant'});
 }
 function openFs(){
-  fsT.innerHTML = cur.imgs.map(() => `<img alt="${cur.t}">`).join('');
+  fsT.innerHTML = cur.imgs.map(() => `<div class="fs-s"><img alt="${cur.t}" draggable="false"></div>`).join('');
   $('#fsN').style.display = $('#fsPrev').style.display = $('#fsNext').style.display = cur.imgs.length > 1 ? '' : 'none';
   fs.classList.add('open'); fs.setAttribute('aria-hidden','false');
   fsW = fsT.clientWidth; fsGo(idx); $('#fsClose').focus({preventScroll:true});
@@ -622,7 +643,7 @@ function openFs(){
 }
 function closeFs(){
   if (!fsOpen()) return;
-  fs.classList.remove('open'); fs.setAttribute('aria-hidden','true');
+  zReset(); fs.classList.remove('open'); fs.setAttribute('aria-hidden','true');
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
   showImg(); // la ventana del proyecto queda en la última foto vista
 }
@@ -634,6 +655,57 @@ if (fs) {
     if (!fsOpen() || fsT.clientWidth !== fsW) return;
     idx = Math.max(0, Math.min(cur.imgs.length - 1, Math.round(fsT.scrollLeft / fsW))); fsMark();
   }, 80); }, {passive:true});
+  // zoom con la rueda del mouse (o pellizco en el touchpad) y doble clic
+  const quieta = () => Math.abs(fsT.scrollLeft - idx * fsT.clientWidth) < 2; // no hacer zoom mientras pasa la foto
+  fsT.addEventListener('wheel', e => {
+    if (z === 1 && !e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return; // deslizar de costado en el touchpad pasa la foto
+    e.preventDefault(); if (!quieta()) return;
+    const d = Math.max(-100, Math.min(100, e.deltaY * (e.deltaMode ? 33 : 1)));
+    zAt(z * Math.exp(-d * (e.ctrlKey ? .01 : .0025)), e.clientX, e.clientY);
+  }, {passive:false});
+  fsT.addEventListener('dblclick', e => { if (quieta()) zAt(z > 1 ? 1 : 2.5, e.clientX, e.clientY, true); });
+  let arr = null; // arrastrar con el mouse
+  fsT.addEventListener('mousedown', e => { if (z > 1 && e.button === 0) { arr = [e.clientX - zx, e.clientY - zy]; e.preventDefault(); } });
+  addEventListener('mousemove', e => { if (arr) zSet(z, e.clientX - arr[0], e.clientY - arr[1]); });
+  addEventListener('mouseup', () => arr = null);
+  // con los dedos: dos para ampliar, uno para recorrer, doble toque para ampliar o volver
+  let g = null, tap = null;
+  const gIni = (e, pellizco) => { // se rehace cada vez que apoya o levanta un dedo
+    const [a, b] = e.touches, [lx] = zLim();
+    g = b ? {d: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), mx: (a.clientX + b.clientX) / 2, my: (a.clientY + b.clientY) / 2, z, zx, zy, pellizco: true}
+          : {x: a.clientX, y: a.clientY, zx, zy, izq: zx >= lx - 1, der: zx <= -lx + 1, pellizco, t: Date.now(), dx: 0, dy: 0};
+  };
+  fsT.addEventListener('touchstart', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); gIni(e, e.touches.length > 1); }, {passive:false});
+  fsT.addEventListener('touchmove', e => {
+    if (!g) return; const [a, b] = e.touches;
+    if (b && g.d) {
+      if (!e.cancelable || !quieta()) return; e.preventDefault();
+      const s = Math.max(1, Math.min(Z_MAX, g.z * Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) / g.d));
+      const W = fsT.clientWidth / 2, H = fsT.clientHeight / 2;
+      zSet(s, (a.clientX + b.clientX) / 2 - W - (g.mx - W - g.zx) * s / g.z, (a.clientY + b.clientY) / 2 - H - (g.my - H - g.zy) * s / g.z);
+    } else if (!b && !g.d) {
+      g.dx = a.clientX - g.x; g.dy = a.clientY - g.y;
+      if (z > 1) { if (e.cancelable) e.preventDefault(); zSet(z, g.zx + g.dx, g.zy + g.dy); }
+    }
+  }, {passive:false});
+  fsT.addEventListener('touchend', e => {
+    if (e.touches.length) { gIni(e, true); return; }
+    const f = g, c = e.changedTouches[0]; g = null; if (!f || f.pellizco) { tap = null; return; }
+    if (Math.hypot(f.dx, f.dy) < 10 && Date.now() - f.t < 300) {
+      if (tap && Date.now() - tap.t < 320 && Math.hypot(c.clientX - tap.x, c.clientY - tap.y) < 40) {
+        e.preventDefault(); tap = null; if (quieta()) zAt(z > 1 ? 1 : 2.5, c.clientX, c.clientY, true);
+      } else tap = {t: Date.now(), x: c.clientX, y: c.clientY};
+      return;
+    }
+    tap = null;
+    // ampliada y ya en el borde: si sigue arrastrando, pasa a la otra foto
+    if (z > 1 && Math.abs(f.dx) > 70 && Math.abs(f.dx) > Math.abs(f.dy) * 1.5) {
+      if (f.dx < 0 && f.der && idx < cur.imgs.length - 1) fsGo(idx + 1, true);
+      else if (f.dx > 0 && f.izq && idx > 0) fsGo(idx - 1, true);
+    }
+  }, {passive:false});
+  fsT.addEventListener('touchcancel', () => g = tap = null);
+  fsT.addEventListener('gesturestart', e => e.preventDefault()); // iPhone: que no amplíe la página entera
   // al girar el celular, seguir en la misma foto
   new ResizeObserver(() => { if (fsOpen() && fsT.clientWidth !== fsW) { fsW = fsT.clientWidth; fsGo(idx); } }).observe(fsT);
   // el botón "atrás" de Android o Esc salen de la pantalla completa: cerrar también la foto
