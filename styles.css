@@ -553,3 +553,13 @@ footer p{font-size:12pt!important;line-height:1.5}
 .svc-grupos small{display:block;margin-top:6px;font-size:12pt;line-height:1.45;color:#a8a8a8}
 .svc-links span{flex:none}
 .cta-band h2 em{display:inline-block;text-wrap:balance}
+
+/* Inicio: presentación con textos y cifras arriba y foto apaisada abajo */
+.intro-cols{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(40px,7vw,110px);margin-top:40px}
+.intro-cols p{font-size:15pt;line-height:1.35}
+.intro-cols .btn{margin-top:34px}
+.intro-stats{margin-top:56px}
+.intro-stats .stat{padding-bottom:34px}
+.intro-foto{display:block;width:100%;height:auto;aspect-ratio:2000/869;object-fit:cover;filter:var(--img-soft);margin-top:22px}
+@media (max-width:1024px){.intro-stats .stat:nth-child(n+3){border-top:1px solid var(--line-l)}}
+@media (max-width:680px){.intro-cols{grid-template-columns:1fr}.intro-cols p{font-size:13pt}.intro-foto{aspect-ratio:4/3}}
