@@ -545,3 +545,6 @@ footer p{font-size:12pt!important;line-height:1.5}
 @media (max-width:680px){.terraza-par,.detalle{grid-template-columns:1fr}.terraza-par{gap:22px}.detalle{gap:40px}}
 .pg-nosotros .page-hero h1{max-width:24ch}
 .pg-nosotros #nosotros{scroll-margin-top:60px}
+.carta-foto{display:block;width:100%;max-width:420px;height:auto;margin-top:clamp(28px,3vw,40px)}
+.detalle-obra{display:block;width:100%;max-width:583px;height:auto;justify-self:end}
+@media (max-width:1024px){.detalle-obra{justify-self:start}}
