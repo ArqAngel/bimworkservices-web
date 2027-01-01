@@ -548,3 +548,5 @@ footer p{font-size:12pt!important;line-height:1.5}
 .carta-foto{display:block;width:100%;max-width:420px;height:auto;margin-top:clamp(28px,3vw,40px)}
 .detalle-obra{display:block;width:100%;max-width:583px;height:auto;justify-self:end}
 @media (max-width:1024px){.detalle-obra{justify-self:start}}
+.stat b[data-antes]::before{content:attr(data-antes)}
+.stat b[data-despues]::after{content:attr(data-despues)}
