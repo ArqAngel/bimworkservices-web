@@ -303,7 +303,7 @@ const PROYECTOS = [
   { t:'Casa Gómez', c:'Vivienda unifamiliar', tags:['ARQ','EST','MEP','VIV'], size:'',
     d:'Vivienda de dos plantas modelada en todas sus disciplinas: arquitectura, estructura metálica y de hormigón e instalaciones sanitarias, con documentación completa de plantas, cortes y vistas.',
     alcance:'Modelado integral · Coordinación · Documentación',
-    imgs:['bh/casa-gomez-01','bh/casa-gomez-02','bh/casa-gomez-03','casa','bh/casa-gomez-04','bh/casa-gomez-05','bh/casa-gomez-06','bh/casa-gomez-07','bh/casa-gomez-08','bh/casa-gomez-09','bh/casa-gomez-10','bh/casa-gomez-11','bh/casa-gomez-12','bh/casa-gomez-13','bh/casa-gomez-14'] },
+    imgs:['bh/casa-gomez-01','bh/casa-gomez-02','bh/casa-gomez-04','bh/casa-gomez-05','bh/casa-gomez-06','bh/casa-gomez-07','bh/casa-gomez-08','bh/casa-gomez-09','bh/casa-gomez-10','bh/casa-gomez-11','bh/casa-gomez-12','bh/casa-gomez-13','bh/casa-gomez-14','bh/casa-gomez-03','casa'] },
   { t:'Punta Chacra', c:'Vivienda unifamiliar', tags:['ARQ','MEP','VIV'], size:'',
     d:'Vivienda en un solo nivel con documentación ejecutiva completa: plantas, cortes, detalles e instalaciones. Trabajo realizado en colaboración con el arquitecto Juan Palumbo.',
     alcance:'Modelado · Documentación ejecutiva',
