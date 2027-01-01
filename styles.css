@@ -511,3 +511,15 @@ footer p{font-size:12pt!important;line-height:1.5}
 
 /* Blog: la iglesia se ve desde arriba (cruz incluida) */
 .pg-blog .page-hero-img img{object-position:50% 0%;transform-origin:50% 65%}
+
+/* Preguntas frecuentes */
+.faq{border-top:1px solid rgba(13,13,13,.16)}
+.faq details{border-bottom:1px solid rgba(13,13,13,.16)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:22px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:clamp(17px,1.5vw,21px);line-height:1.3}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;font-size:26px;font-weight:300;line-height:1;color:var(--mute-l)}
+.faq details[open] summary::after{content:"–"}
+.faq details p{max-width:70ch;padding:0 50px 26px 0;color:var(--mute-l);font-size:13pt;line-height:1.5}
+
+/* Inicio en celulares angostos: el botón de la portada no toca a "Hablemos" */
+@media (max-width:390px){.pg-index .hero-foot .btn .arr{display:none}}

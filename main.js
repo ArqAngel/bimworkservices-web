@@ -769,7 +769,7 @@ if (form) form.addEventListener('submit', async e => {
     const j = await r.json();
     if (!j.ok) throw new Error(j.error || 'error');
     form.reset();
-    note.textContent = '¡Gracias! Recibimos tu mensaje y te respondemos dentro de las 48 h hábiles.';
+    note.textContent = '¡Gracias! Recibimos tu mensaje y te respondemos dentro de las 48 h hábiles para coordinar la primera reunión, sin cargo.';
     note.style.color = 'var(--ink)';
   } catch (err) {
     location.href = `mailto:${CONTACTO.email}?subject=${encodeURIComponent('Consulta web — ' + f.get('nombre'))}&body=${encodeURIComponent(body)}`;

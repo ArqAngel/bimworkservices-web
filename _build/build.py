@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '73'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '74'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -48,21 +48,21 @@ def portada(eyebrow, titulo, bajada, imagen, nombre):
 
 PAGINAS = {
   'index': dict(
-    titulo='BIM WORK — BIM Services',
-    desc='Implementación, modelado, coordinación, consultoría y capacitación BIM para arquitectura, estructuras, instalaciones y construcción. Rosario, Argentina.',
+    titulo='Servicios BIM en Rosario, Argentina: modelado y coordinación | BIM WORK',
+    desc='Detectamos los errores de tu obra antes de construirla. Modelado, coordinación, implementación y capacitación BIM. Primera reunión sin cargo.',
     imagen='hero-iglesia',
     cuerpo=['hero', 'marquee', 'intro', 'inicio-servicios', 'inicio-proyectos', 'clientes', 'cta'],
     extras=['lightbox']),
   'servicios': dict(
-    titulo='Servicios — BIM WORK',
+    titulo='Modelado, coordinación e implementación BIM en Revit | BIM WORK',
     desc='Implementación BIM, modelado ARQ, EST y MEP, coordinación, consultoría, capacitación, acompañamiento y automatización.',
     imagen='servicios-apolo',
     portada=('Servicios', 'Todo lo que tu equipo <em>necesita</em> para trabajar en BIM.',
              'Desde el primer diagnóstico hasta el último plano de obra. Podemos sumarnos a una etapa puntual o acompañar todo el proceso.'),
-    cuerpo=['servicios', 'disciplinas', 'proceso', 'clientes', 'cta'],
+    cuerpo=['servicios', 'disciplinas', 'proceso', 'faq', 'clientes', 'cta'],
     extras=['svc-modal']),
   'proyectos': dict(
-    titulo='Proyectos — BIM WORK',
+    titulo='Proyectos BIM: edificios, viviendas e instalaciones | BIM WORK',
     desc='Proyectos modelados en BIM para estudios, desarrolladoras y constructoras: arquitectura, estructuras e instalaciones.',
     imagen='proyectos-echesortu-bn',
     portada=('Proyectos', 'Obras que ya <em>existen</em> en el modelo.',
@@ -70,14 +70,14 @@ PAGINAS = {
     cuerpo=['proyectos', 'clientes', 'cta'],
     extras=['lightbox']),
   'nosotros': dict(
-    titulo='Nosotros — BIM WORK',
+    titulo='Estudio de arquitectura y BIM en Rosario | BIM WORK',
     desc='BIM WORK es un equipo de arquitectura y tecnología que traduce la metodología BIM a resultados concretos.',
     imagen='nosotros-martinez-bn',
     portada=('Nosotros', 'Arquitectos que <em>hablan</em> BIM.',
              'Tecnología al servicio de la forma en que trabaja la gente, en el tablero y en la obra.'),
     cuerpo=['nosotros', 'clientes', 'cta']),
   'blog': dict(
-    titulo='Blog — BIM WORK',
+    titulo='Blog sobre BIM, Revit y coordinación de obra | BIM WORK',
     desc='Ideas, guías y experiencias de proyecto para equipos que están dando el salto a BIM.',
     imagen='iglesia-3d',
     portada=('Blog', 'Notas sobre <em>BIM</em>, obra y tecnología.',
@@ -85,12 +85,12 @@ PAGINAS = {
     cuerpo=['blog', 'clientes', 'cta'],
     extras=['articulo']),
   'contacto': dict(
-    titulo='Contacto — BIM WORK',
-    desc='Contanos en qué etapa está tu equipo y armamos juntos una propuesta a medida. Rosario, Santa Fe, Argentina.',
+    titulo='Contacto: primera reunión BIM sin cargo | BIM WORK',
+    desc='Contanos sobre tu proyecto y coordinamos una primera reunión sin cargo y sin compromiso. Rosario, Santa Fe, Argentina.',
     imagen='contacto-echesortu-bn',
     portada=('Contacto', 'Hablemos de <em>tu</em> proyecto.',
-             'Contanos en qué etapa está tu equipo y armamos juntos una propuesta a medida.'),
-    cuerpo=['contacto']),
+             'Contanos en qué etapa está tu equipo. La primera reunión es sin cargo y sin compromiso.'),
+    cuerpo=['contacto', 'faq']),
 }
 
 def nav(actual):
@@ -156,3 +156,11 @@ def pagina(nombre, p):
 for nombre, p in PAGINAS.items():
     io.open(os.path.join(RAIZ, nombre + '.html'), 'w', encoding='utf-8', newline='\n').write(pagina(nombre, p))
     print('ok', nombre + '.html')
+
+# mapa del sitio y robots.txt para los buscadores (privacidad.html no va: tiene noindex)
+urls = ''.join(f'  <url><loc>{DOMINIO}{"" if n == "index" else n + ".html"}</loc></url>\n' for n in PAGINAS)
+io.open(os.path.join(RAIZ, 'sitemap.xml'), 'w', encoding='utf-8', newline='\n').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n')
+io.open(os.path.join(RAIZ, 'robots.txt'), 'w', encoding='utf-8', newline='\n').write(
+    f'User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}sitemap.xml\n')
+print('ok sitemap.xml y robots.txt')
