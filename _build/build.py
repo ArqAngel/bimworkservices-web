@@ -8,7 +8,7 @@ import io, os
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PARTES = os.path.join(RAIZ, '_build', 'partes')
-VERSION = '74'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
+VERSION = '75'  # subir cuando cambian styles.css o main.js (evita la caché del navegador)
 DOMINIO = 'https://bimworkservices.com/'
 
 def parte(nombre):
@@ -71,10 +71,10 @@ PAGINAS = {
     extras=['lightbox']),
   'nosotros': dict(
     titulo='Estudio de arquitectura y BIM en Rosario | BIM WORK',
-    desc='BIM WORK es un equipo de arquitectura y tecnología que traduce la metodología BIM a resultados concretos.',
-    imagen='nosotros-martinez-bn',
-    portada=('Nosotros', 'Arquitectos que <em>hablan</em> BIM.',
-             'Tecnología al servicio de la forma en que trabaja la gente, en el tablero y en la obra.'),
+    desc='Diez años de BIM, una maestría y muchas horas de obra. Conocé a Angel Pérez, arquitecto y fundador de BIM WORK, en Rosario.',
+    imagen='nosotros-terraza-bn',
+    portada=('Nosotros', 'Pensamos en el tablero. Pisamos la <em>obra</em>.',
+             'Dos lugares que suelen hablar idiomas distintos. Trabajamos en los dos desde hace años.'),
     cuerpo=['nosotros', 'clientes', 'cta']),
   'blog': dict(
     titulo='Blog sobre BIM, Revit y coordinación de obra | BIM WORK',

@@ -523,3 +523,25 @@ footer p{font-size:12pt!important;line-height:1.5}
 
 /* Inicio en celulares angostos: el botón de la portada no toca a "Hablemos" */
 @media (max-width:390px){.pg-index .hero-foot .btn .arr{display:none}}
+
+/* Nosotros: carta, terraza y detalle */
+.carta{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(40px,7vw,110px);align-items:start}
+.carta .h2{line-height:1.12}
+.carta-txt p{font-size:13pt;line-height:1.6;color:#3a3a3a;max-width:62ch}
+.carta-txt p+p{margin-top:1.2em}
+.carta-firma{margin-top:36px;padding-top:28px;border-top:1px solid var(--line-l)}
+.carta-firma b{display:block;font-weight:400;font-size:22px}
+.carta-firma span{color:var(--mute-l);font-size:12pt}
+.terraza-par{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.terraza-par figure{margin:0}
+.terraza-par img{display:block;width:100%;height:auto;aspect-ratio:1.513;object-fit:cover}
+.terraza-par figcaption{padding:14px var(--pad) 0;color:var(--mute-d);font-size:11pt}
+.detalle{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.2vw,28px)}
+.detalle img{display:block;width:100%;height:auto;aspect-ratio:.87;object-fit:cover}
+.detalle h3{font-family:var(--serif);font-weight:400;font-size:22px;margin:20px 0 6px}
+.detalle p{color:var(--mute-l);font-size:13pt;line-height:1.5}
+.pg-nosotros .page-hero-img img{object-position:68% 50%}
+@media (max-width:1024px){.carta{grid-template-columns:1fr}}
+@media (max-width:680px){.terraza-par,.detalle{grid-template-columns:1fr}.terraza-par{gap:22px}.detalle{gap:40px}}
+.pg-nosotros .page-hero h1{max-width:24ch}
+.pg-nosotros #nosotros{scroll-margin-top:60px}
