@@ -552,3 +552,4 @@ footer p{font-size:12pt!important;line-height:1.5}
 .stat b[data-despues]::after{content:attr(data-despues)}
 .svc-grupos small{display:block;margin-top:6px;font-size:12pt;line-height:1.45;color:#a8a8a8}
 .svc-links span{flex:none}
+.cta-band h2{text-wrap:balance}
