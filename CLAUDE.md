@@ -20,7 +20,8 @@ El usuario es arquitecto en Argentina, dueño de BIM WORK (servicios BIM). Respo
 - Estilo: minimalista, escala de grises. Tipografías: Cormorant Garamond en títulos y párrafos; Manrope en botones, menú y etiquetas.
 
 ## Cómo trabajar (preferencia del usuario)
-- **Publicar cada cambio directo en `main`, sin preguntar "¿lo publico?", sin vista previa, sin ramas aparte ni pull requests.** El orden es:
+- **Textos: esperar el OK del usuario antes de publicar.** Vale para todo texto nuevo o modificado que se vea en la web (títulos, descripciones, botones, preguntas, notas, proyectos, lo que muestra Google) y para secciones nuevas. Mostrarle en el chat el texto exacto, y el anterior si reemplaza a otro; commit y push sólo cuando lo apruebe. Mientras tanto no dejarlo en `main`. Si él dictó el texto exacto, eso ya es su OK.
+- **Arreglos técnicos: publicar directo**, sin preguntar y sin vista previa (errores, diseño, velocidad, archivos internos, fotos que él mandó poner). Siempre en `main`, sin ramas aparte ni pull requests. El orden para publicar es:
   1. `git pull` en `main` para no pisar cambios;
   2. editar;
   3. `python _build/build.py`;
