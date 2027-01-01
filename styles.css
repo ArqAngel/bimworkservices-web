@@ -232,7 +232,7 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .clients{overflow:hidden;border-top:1px solid var(--line-l);border-bottom:1px solid var(--line-l)}
 .clients-track{display:flex;width:max-content;animation:marq 45s linear infinite}
 .clients:hover .clients-track{animation-play-state:paused!important}
-.clients .logo{flex:none;width:max(calc(100vw / 12),210px);padding:34px 10px;text-align:center;font-family:var(--serif);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line-l);transition:background .4s}
+.clients .logo{flex:none;width:max(calc(100vw / 10),210px);padding:34px 10px;text-align:center;font-family:var(--serif);display:flex;align-items:center;justify-content:center;border-left:1px solid var(--line-l);transition:background .4s}
 .clients .logo:hover{background:var(--paper-2)}
 .clients .logo img{display:block;height:clamp(24px,2.2vw,32px);width:auto;max-width:100%;object-fit:contain}
 /* todos los logos en el mismo gris claro (sin importar el color original del archivo) */
