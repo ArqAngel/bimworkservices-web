@@ -322,7 +322,10 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 .c-list{margin-top:40px;border-top:1px solid var(--line-l)}
 .c-list a,.c-list div{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--line-l);transition:padding .4s var(--ease)}
 .c-list a:hover{padding-left:12px}
-.c-list small{font-size:11pt;letter-spacing:.2em;text-transform:uppercase;color:var(--mute-l)}
+.c-list small{flex:none;display:flex;color:var(--mute-l);transition:color .3s}
+.c-list small svg{width:24px;height:24px;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.c-list small .ll{fill:currentColor;stroke:none}
+.c-list a:hover small{color:var(--ink)}
 .c-list span{font-family:var(--serif);font-size:13pt}
 form .row{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .field{position:relative;margin-bottom:30px}
