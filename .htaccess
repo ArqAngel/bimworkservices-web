@@ -1,0 +1,6 @@
+# Archivos internos: no se pueden abrir desde la web
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteRule ^(_build|\.git|\.claude)(/|$) - [F,L]
+RewriteRule \.(md|py)$ - [F,L,NC]
+</IfModule>
