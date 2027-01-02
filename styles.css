@@ -130,6 +130,9 @@ button{font:inherit;cursor:pointer;background:none;border:0;color:inherit}
 
 /* ---------- servicios ---------- */
 .services{border-top:1px solid var(--line-d)}
+.svc-grupo{scroll-margin-top:110px}
+.svc-grupo+.svc-grupo{margin-top:clamp(64px,8vw,110px)}
+.svc-grupo-t{font-family:var(--serif);font-weight:300;font-size:clamp(32px,3.6vw,52px);line-height:1.08;margin-bottom:clamp(22px,2.6vw,36px)}
 .svc{display:grid;grid-template-columns:90px 1.1fr 1.4fr 40px;gap:32px;align-items:start;padding:38px 0;border-bottom:1px solid var(--line-d);position:relative;cursor:default}
 .svc::before{content:"";position:absolute;inset:0 calc(var(--pad)*-1);background:#fff;transform:scaleY(0);transform-origin:bottom;transition:transform .55s var(--ease);z-index:0}
 .svc>*{position:relative;z-index:1;transition:color .45s}

@@ -7,19 +7,6 @@
    El resto usa el formato corto (intro, incluye, entregables, ideal), con texto provisorio.
    El orden tiene que coincidir con _build/partes/servicios.html. */
 const SERVICIOS = [
-  { t:'Implementación BIM',
-    intro:'Instalamos la metodología BIM en tu estudio, constructora o desarrolladora de forma ordenada y gradual, sin frenar la producción. No se trata solo de cambiar de software: definimos cómo se organiza la información, quién hace qué y cómo se comparte, para que el equipo trabaje con un estándar propio y sostenible en el tiempo.',
-    incluye:[
-      'Diagnóstico inicial: equipo, proyectos, herramientas y nivel de madurez BIM actual.',
-      'Definición de objetivos y usos BIM según el tipo de proyectos de la empresa.',
-      'Plan de Ejecución BIM (BEP) y estándares de nomenclatura, codificación y estructura de archivos, tomando como referencia la norma ISO 19650.',
-      'Plantilla de proyecto y biblioteca de familias con la identidad gráfica del estudio.',
-      'Definición de roles y responsabilidades (BIM manager, coordinador, modeladores).',
-      'Organización del entorno común de datos (CDE) y de los flujos de intercambio, incluido IFC.',
-      'Proyecto piloto acompañado y capacitación del equipo.'],
-    entregables:['Informe de diagnóstico', 'Plan de implementación por etapas', 'BEP y manual de estándares', 'Plantilla y biblioteca de familias'],
-    ideal:'Equipos que pasan de CAD a BIM, o que ya usan Revit pero sin un estándar común.' },
-
   { t:'Modelado BIM',
     intro:'Convertimos CAD, PDFs, papel o modelos parciales en un modelo BIM preciso, coordinado entre disciplinas y preparado para generar la información que tu proyecto necesita.',
     desc:[
@@ -75,7 +62,34 @@ const SERVICIOS = [
     ideal:'Ideal para estudios de arquitectura que necesitan un legajo de obra completo y ordenado, para desarrolladoras que gestionan múltiples proyectos y quieren un estándar documental consistente, y para constructoras que reciben modelos de terceros y necesitan documentación confiable para ejecutar.',
     integra:'Este servicio se apoya directamente en el modelado BIM y se beneficia de contar con plantillas y estándares BIM definidos previamente, lo que agiliza el armado de láminas y planillas. También puede alimentarse de las revisiones de coordinación, incorporando ajustes ya resueltos antes de emitir la documentación final.' },
 
-  { t:'Coordinación',
+  { t:'Familias y bibliotecas BIM',
+    intro:'Desarrollamos familias paramétricas a medida de tus productos y sistemas constructivos, para dejar de reconstruir los mismos elementos en cada proyecto.',
+    desc:[
+      'Es habitual que cada proyecto nuevo empiece con la tarea de rearmar familias que, en el fondo, ya se hicieron antes: una carpintería parecida, un sistema constructivo similar, un componente con la misma lógica pero modelado de cero otra vez. Esa repetición consume tiempo y, además, abre la puerta a inconsistencias entre proyectos.',
+      'Este servicio consiste en desarrollar familias y componentes BIM personalizados según los productos, sistemas constructivos y necesidades gráficas y de información de tu empresa, incluyendo los parámetros necesarios para que esos elementos sirvan también para cómputos y presupuestos. El trabajo no termina en el componente aislado: se piensa como parte de una biblioteca BIM organizada, pensada para reutilizarse proyecto tras proyecto.',
+      'Una biblioteca bien construida es, en la práctica, un activo de la empresa: estandariza cómo se representan los elementos y evita que cada equipo resuelva lo mismo de una manera distinta.'],
+    difer:[
+      ['Menos trabajo repetido', 'los componentes se construyen una vez, con buen nivel de parametrización, y se reutilizan en todos los proyectos que los necesiten.'],
+      ['Consistencia entre proyectos', 'los mismos productos y sistemas constructivos se representan siempre de la misma manera, sin depender de quién modeló cada archivo.'],
+      ['Familias preparadas para más que dibujar', 'los parámetros se definen pensando también en cómputos, presupuestos y planillas, no solo en la representación gráfica.'],
+      ['Biblioteca como activo de la empresa', 'el conjunto de familias queda organizado y disponible para todo el equipo, no disperso en carpetas personales.']],
+    incluye:[
+      'Desarrollo de familias paramétricas de arquitectura, estructura e instalaciones.',
+      'Modelado de componentes según productos y sistemas constructivos específicos.',
+      'Definición de parámetros para información gráfica, de cómputo y de presupuesto.',
+      'Organización de bibliotecas de familias por categoría y uso.',
+      'Ajuste de familias existentes a nuevos requerimientos.',
+      'Documentación del uso correcto de cada familia dentro del equipo.'],
+    pasos:[
+      ['Relevamiento', 'Identificamos los productos, sistemas constructivos y elementos que se repiten entre proyectos y que conviene estandarizar.'],
+      ['Definición del alcance', 'Definimos qué familias se desarrollan, qué parámetros necesitan y para qué usos (gráficos, cómputo, presupuesto) se van a emplear.'],
+      ['Desarrollo', 'Se modelan y parametrizan las familias, validando su comportamiento en distintos contextos de uso.'],
+      ['Revisión y control', 'Se prueban las familias dentro de un modelo real para verificar que funcionen correctamente en planos, cómputos y planillas.'],
+      ['Entrega', 'Entrega de la biblioteca organizada, junto con una guía breve de uso para el equipo.']],
+    ideal:'Ideal para empresas que trabajan con productos o sistemas constructivos propios y necesitan representarlos de forma estandarizada, para estudios que arman proyectos con frecuencia y quieren dejar de rehacer los mismos componentes, y para desarrolladoras con tipologías repetidas entre distintos emprendimientos.',
+    integra:'Las familias desarrolladas aquí se utilizan directamente en el modelado BIM y facilitan los cómputos y presupuestos, al traer los parámetros necesarios ya definidos. También son la base sobre la que se apoyan las plantillas y estándares BIM de la empresa.' },
+
+  { t:'Coordinación BIM',
     intro:'Coordinamos arquitectura, estructura e instalaciones antes de que las inconsistencias lleguen a obra, con un proceso de revisión, asignación y seguimiento hasta el cierre de cada incidencia.',
     desc:[
       'Cuando cada disciplina trabaja con su propio modelo o documentación, las incompatibilidades entre arquitectura, estructura e instalaciones suelen aparecer recién en obra, cuando corregirlas ya implica demoliciones, reprocesos o negociaciones de último momento entre proyectistas.',
@@ -104,37 +118,7 @@ const SERVICIOS = [
     ideal:'Ideal para constructoras y desarrolladoras que ya reciben modelos de distintas disciplinas pero necesitan centralizar la coordinación, para estudios de arquitectura que trabajan con múltiples proyectistas externos, y para proyectos con instalaciones complejas donde el margen de error en obra es bajo.',
     integra:'La coordinación BIM se apoya en el modelado multidisciplinar como insumo y se ejecuta habitualmente con Navisworks como herramienta de revisión. Sus resultados impactan directamente en la documentación final y en la planificación de obra, ya que los ajustes resueltos en coordinación deben reflejarse en los planos y en la secuencia constructiva.' },
 
-  { t:'Revisión y coordinación',
-    intro:'Federamos los modelos del proyecto para revisar disciplinas, detectar interferencias y convertir cada hallazgo en una decisión con seguimiento hasta su cierre.',
-    desc:[
-      'Revisar un proyecto disciplina por disciplina, en archivos separados, hace que muchos problemas queden invisibles hasta que es tarde para resolverlos sin costo. Además, cuando las reuniones de coordinación no tienen un soporte técnico claro, terminan siendo instancias de discusión sin un registro concreto de lo que se decidió.',
-      'Este servicio permite federar los modelos de todas las disciplinas en un único entorno de revisión, generar viewpoints, documentar incidencias y sostener reuniones de coordinación con cliente, arquitectos, proyectistas y dirección de obra sobre una base visual común. También permite revisar avances de obra y, cuando corresponde, comparar versiones del modelo a lo largo del tiempo.',
-      'El valor de este servicio no está solamente en detectar una interferencia: está en convertir ese hallazgo en una decisión concreta, comunicarla con claridad a quien debe resolverla y hacer seguimiento hasta que el problema quede efectivamente cerrado.'],
-    difer:[
-      ['Un entorno común de revisión', 'todas las disciplinas se visualizan juntas, en lugar de compararse mentalmente entre archivos separados.'],
-      ['Reuniones con soporte técnico', 'las reuniones de coordinación se apoyan en viewpoints e incidencias documentadas, no en apreciaciones verbales.'],
-      ['De hallazgo a decisión', 'cada interferencia queda registrada, asignada y con seguimiento hasta su cierre, no solo detectada y anotada.'],
-      ['Comunicación más simple entre partes', 'cliente, arquitectos, BIM manager y BIM coordinator comparten el mismo material de revisión.']],
-    incluye:[
-      'Federación de modelos de todas las disciplinas.',
-      'Revisión sistemática por disciplina y por zonas del proyecto.',
-      'Detección de interferencias y generación de reportes de clash.',
-      'Creación de viewpoints para documentar hallazgos e incidencias.',
-      'Organización y facilitación de reuniones de coordinación.',
-      'Revisión de avances de obra sobre el modelo federado.',
-      'Comparación de versiones del modelo cuando el proyecto lo requiere.',
-      'Seguimiento del estado de cada incidencia hasta su resolución.'],
-    pasos:[
-      ['Relevamiento', 'Reunimos los modelos de todas las disciplinas y verificamos que estén listos para federarse.'],
-      ['Definición del alcance', 'Definimos la frecuencia de las revisiones, los participantes de las reuniones de coordinación y los criterios para clasificar incidencias.'],
-      ['Desarrollo', 'Se federan los modelos, se ejecutan las revisiones y se documentan los hallazgos mediante viewpoints.'],
-      ['Revisión y control', 'Se hace seguimiento del estado de cada incidencia y se valida que las resoluciones se apliquen en los modelos de origen.'],
-      ['Entrega', 'Entrega de reportes de coordinación, viewpoints documentados y actas de las reuniones realizadas.'],
-      ['Seguimiento', 'Se sostiene el proceso de revisión a lo largo del proyecto, incorporando nuevas versiones de los modelos a medida que avanzan.']],
-    ideal:'Ideal para proyectos con múltiples proyectistas y disciplinas que necesitan reuniones de coordinación periódicas, para clientes que quieren visibilidad directa sobre el estado de coordinación de su obra, y para equipos de dirección de obra que necesitan revisar avances contra el modelo federado.',
-    integra:'Este servicio es, en la práctica, la herramienta con la que se ejecuta la coordinación BIM descrita en el servicio anterior. Los hallazgos y decisiones registrados retroalimentan tanto el modelo como la documentación final, y pueden vincularse con el seguimiento de obra cuando el proyecto ya está en ejecución.' },
-
-  { t:'Cómputos, mediciones y presupuestos BIM',
+  { t:'Cómputos y presupuestos BIM',
     intro:'Extraemos cantidades directamente del modelo y las organizamos en un presupuesto adaptado al sistema constructivo y a la metodología de tu empresa.',
     desc:[
       'Cuando los cómputos se hacen manualmente sobre planos, cada modificación del proyecto obliga a recalcular partidas a mano, con el riesgo de arrastrar errores de una revisión a la siguiente. Esto hace que el presupuesto quede desactualizado apenas el proyecto cambia, justo cuando más se necesita que sea confiable.',
@@ -163,34 +147,20 @@ const SERVICIOS = [
     ideal:'Ideal para desarrolladoras y constructoras que necesitan presupuestos confiables y actualizables a lo largo del proyecto, para empresas que ya tienen su metodología de presupuestación pero quieren vincular sus mediciones directamente al modelo BIM, y para equipos de oficina técnica que necesitan reducir el tiempo dedicado a recomputar ante cada cambio.',
     integra:'Este servicio depende directamente de contar con un modelo BIM coordinado y confiable, por lo que se integra naturalmente con el modelado multidisciplinar y la coordinación BIM. También puede beneficiarse de familias y componentes con parámetros pensados específicamente para facilitar el cómputo.' },
 
-  { t:'Familias, componentes y bibliotecas BIM',
-    intro:'Desarrollamos familias paramétricas a medida de tus productos y sistemas constructivos, para dejar de reconstruir los mismos elementos en cada proyecto.',
-    desc:[
-      'Es habitual que cada proyecto nuevo empiece con la tarea de rearmar familias que, en el fondo, ya se hicieron antes: una carpintería parecida, un sistema constructivo similar, un componente con la misma lógica pero modelado de cero otra vez. Esa repetición consume tiempo y, además, abre la puerta a inconsistencias entre proyectos.',
-      'Este servicio consiste en desarrollar familias y componentes BIM personalizados según los productos, sistemas constructivos y necesidades gráficas y de información de tu empresa, incluyendo los parámetros necesarios para que esos elementos sirvan también para cómputos y presupuestos. El trabajo no termina en el componente aislado: se piensa como parte de una biblioteca BIM organizada, pensada para reutilizarse proyecto tras proyecto.',
-      'Una biblioteca bien construida es, en la práctica, un activo de la empresa: estandariza cómo se representan los elementos y evita que cada equipo resuelva lo mismo de una manera distinta.'],
-    difer:[
-      ['Menos trabajo repetido', 'los componentes se construyen una vez, con buen nivel de parametrización, y se reutilizan en todos los proyectos que los necesiten.'],
-      ['Consistencia entre proyectos', 'los mismos productos y sistemas constructivos se representan siempre de la misma manera, sin depender de quién modeló cada archivo.'],
-      ['Familias preparadas para más que dibujar', 'los parámetros se definen pensando también en cómputos, presupuestos y planillas, no solo en la representación gráfica.'],
-      ['Biblioteca como activo de la empresa', 'el conjunto de familias queda organizado y disponible para todo el equipo, no disperso en carpetas personales.']],
+  { t:'Implementación BIM',
+    intro:'Instalamos la metodología BIM en tu estudio, constructora o desarrolladora de forma ordenada y gradual, sin frenar la producción. No se trata solo de cambiar de software: definimos cómo se organiza la información, quién hace qué y cómo se comparte, para que el equipo trabaje con un estándar propio y sostenible en el tiempo.',
     incluye:[
-      'Desarrollo de familias paramétricas de arquitectura, estructura e instalaciones.',
-      'Modelado de componentes según productos y sistemas constructivos específicos.',
-      'Definición de parámetros para información gráfica, de cómputo y de presupuesto.',
-      'Organización de bibliotecas de familias por categoría y uso.',
-      'Ajuste de familias existentes a nuevos requerimientos.',
-      'Documentación del uso correcto de cada familia dentro del equipo.'],
-    pasos:[
-      ['Relevamiento', 'Identificamos los productos, sistemas constructivos y elementos que se repiten entre proyectos y que conviene estandarizar.'],
-      ['Definición del alcance', 'Definimos qué familias se desarrollan, qué parámetros necesitan y para qué usos (gráficos, cómputo, presupuesto) se van a emplear.'],
-      ['Desarrollo', 'Se modelan y parametrizan las familias, validando su comportamiento en distintos contextos de uso.'],
-      ['Revisión y control', 'Se prueban las familias dentro de un modelo real para verificar que funcionen correctamente en planos, cómputos y planillas.'],
-      ['Entrega', 'Entrega de la biblioteca organizada, junto con una guía breve de uso para el equipo.']],
-    ideal:'Ideal para empresas que trabajan con productos o sistemas constructivos propios y necesitan representarlos de forma estandarizada, para estudios que arman proyectos con frecuencia y quieren dejar de rehacer los mismos componentes, y para desarrolladoras con tipologías repetidas entre distintos emprendimientos.',
-    integra:'Las familias desarrolladas aquí se utilizan directamente en el modelado BIM y facilitan los cómputos y presupuestos, al traer los parámetros necesarios ya definidos. También son la base sobre la que se apoyan las plantillas y estándares BIM de la empresa.' },
+      'Diagnóstico inicial: equipo, proyectos, herramientas y nivel de madurez BIM actual.',
+      'Definición de objetivos y usos BIM según el tipo de proyectos de la empresa.',
+      'Plan de Ejecución BIM (BEP) y estándares de nomenclatura, codificación y estructura de archivos, tomando como referencia la norma ISO 19650.',
+      'Plantilla de proyecto y biblioteca de familias con la identidad gráfica del estudio.',
+      'Definición de roles y responsabilidades (BIM manager, coordinador, modeladores).',
+      'Organización del entorno común de datos (CDE) y de los flujos de intercambio, incluido IFC.',
+      'Proyecto piloto acompañado y capacitación del equipo.'],
+    entregables:['Informe de diagnóstico', 'Plan de implementación por etapas', 'BEP y manual de estándares', 'Plantilla y biblioteca de familias'],
+    ideal:'Equipos que pasan de CAD a BIM, o que ya usan Revit pero sin un estándar común.' },
 
-  { t:'Consultoría y asesoramiento',
+  { t:'Consultoría BIM',
     intro:'Te ayudamos a tomar decisiones con información: revisamos tus modelos y procesos, detectamos qué está frenando al equipo y proponemos mejoras concretas y priorizadas. También resolvemos problemas puntuales cuando un proyecto lo necesita.',
     incluye:[
       'Auditoría de modelos: organización, estándares, advertencias, rendimiento y calidad de la información.',
@@ -202,7 +172,7 @@ const SERVICIOS = [
     entregables:['Informe de auditoría', 'Recomendaciones priorizadas', 'Hoja de ruta de mejoras'],
     ideal:'Empresas que ya trabajan en BIM y quieren mejorar resultados, o que deben cumplir requisitos BIM de un cliente.' },
 
-  { t:'Capacitación',
+  { t:'Capacitación en Revit y BIM',
     intro:'Cursos de Revit y metodología BIM pensados para que el equipo aprenda haciendo. Siempre que se puede, trabajamos sobre un proyecto real de la empresa: cada duda es relevante y lo aprendido se aplica al día siguiente.',
     incluye:[
       'Revit Arquitectura, Estructura e Instalaciones (MEP), de nivel inicial a avanzado.',
@@ -214,7 +184,7 @@ const SERVICIOS = [
     entregables:['Programa de capacitación a medida', 'Ejercicios y material de apoyo', 'Seguimiento posterior para consolidar lo aprendido'],
     ideal:'Equipos que empiezan con Revit, o que lo usan y quieren dar el salto a flujos más avanzados.' },
 
-  { t:'Acompañamiento y colaboración',
+  { t:'Acompañamiento técnico',
     intro:'Nos sumamos a tu equipo como un socio técnico, durante el proyecto o la obra. Podés contar con nosotros para resolver dudas, revisar modelos, absorber picos de trabajo o modelar en conjunto, con la continuidad de alguien que ya conoce tus proyectos y tus estándares.',
     incluye:[
       'Soporte técnico mensual por horas: consultas, revisiones y resolución de problemas.',
@@ -458,7 +428,7 @@ const POSTS = [
 <h2>Cómo lo hacemos en BIM WORK</h2>
 <p>En BIM WORK coordinamos proyectos de arquitectura, estructura e instalaciones con este mismo método: federamos los modelos, corremos las pruebas por sistemas y niveles, priorizamos cada conflicto, lo asignamos a un responsable y lo seguimos hasta verificarlo resuelto. Podemos sumarnos solo a la coordinación o acompañar todo el proyecto.</p>
 <blockquote>Navisworks convierte datos en decisiones. La tecnología no reemplaza la responsabilidad profesional: la lleva al siguiente nivel.</blockquote>
-<p><a class="art-link" href="servicios.html#s4">Conocé el servicio de coordinación →</a></p>` },
+<p><a class="art-link" href="servicios.html#coordinacion">Conocé el servicio de coordinación →</a></p>` },
   { cat:'Capacitación', fecha:'Octubre 2026', min:4, img:'capacitacion',
     t:'Aprender Revit sobre tu propio proyecto',
     r:'Por qué las capacitaciones in-company sobre proyectos reales funcionan mejor que los cursos genéricos.',
