@@ -57,8 +57,8 @@ PAGINAS = {
     titulo='Modelado, coordinación e implementación BIM en Revit | BIM WORK',
     desc='Implementación BIM, modelado ARQ, EST y MEP, coordinación, consultoría, capacitación, acompañamiento y automatización.',
     imagen='servicios-apolo',
-    portada=('Servicios', 'Todo lo que tu equipo <em>necesita</em> para trabajar en BIM.',
-             'Desde el primer diagnóstico hasta el último plano de obra. Podemos sumarnos a una etapa puntual o acompañar todo el proceso.'),
+    portada=('Servicios', 'Del primer modelo <em>al último plano de obra.</em>',
+             'Modelado y documentación, coordinación de proyecto, cómputos y presupuestos, y BIM para tu equipo. Podés contratar sólo lo que necesitás o el proceso completo.'),
     cuerpo=['servicios', 'disciplinas', 'proceso', 'faq', 'clientes', 'cta'],
     extras=['svc-modal']),
   'proyectos': dict(
