@@ -14,7 +14,7 @@ El usuario es arquitecto en Argentina, dueño de BIM WORK (servicios BIM). Respo
 - Los datos editables están al principio de `main.js`:
   - `CONTACTO`;
   - `SERVICIOS`: textos de la ventana de cada servicio;
-  - `PROYECTOS`: `dest:true` = destacado en Inicio; tags ARQ, EST, MEP, CAP, VIV, EDI; imágenes en `img/` o `img/bh/` con miniaturas en `img/bh/th` y `img/bh/mini`;
+  - `PROYECTOS`: `dest:1` a `dest:4` = destacado en Inicio, en ese orden; tags ARQ, EST, MEP, CAP, VIV, EDI; imágenes en `img/` o `img/bh/` con miniaturas en `img/bh/th` y `img/bh/mini`;
   - `POSTS`: el blog.
 - El formulario de contacto usa `contacto.php` (mail() de PHP).
 - Estilo: minimalista, escala de grises. Tipografías: Cormorant Garamond en títulos y párrafos; Manrope en botones, menú y etiquetas.

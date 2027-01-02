@@ -250,9 +250,10 @@ const CONTACTO = {
 };
 
 /* Proyectos (importados de Behance, diciembre 2026). tags: ARQ, EST, MEP, CAP, VIV (viviendas), EDI (edificios).
+   dest: destacado en Inicio; el número es su posición (1 a 4).
    size (solo en Inicio): '' | 'wide' | 'half' | 'tall'. Las imágenes 'bh/...' vienen de Behance. */
 const PROYECTOS = [
-  { dest:true, t:'Torre del Río', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'wide',
+  { dest:1, t:'Torre del Río', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'wide',
     d:'Modelo integral de una torre de viviendas: arquitectura, estructura e instalaciones coordinadas en un único modelo federado, con plantas, cortes y detalles generados desde el modelo.',
     alcance:'Modelado · Coordinación · Documentación',
     imgs:['bh/rio-alto-03','bh/rio-alto-01','bh/rio-alto-02','bh/rio-alto-04','bh/rio-alto-05','bh/rio-alto-06','bh/rio-alto-07','bh/rio-alto-08','bh/rio-alto-09','bh/rio-alto-10','bh/rio-alto-11','bh/rio-alto-12'] },
@@ -260,15 +261,15 @@ const PROYECTOS = [
     d:'Diseño del campanario de la iglesia de Pueblo Esther: relevamiento del edificio existente, modelo arquitectónico y documentación del proyecto.',
     alcance:'Relevamiento · Proyecto · Documentación',
     imgs:['bh/campanario-02','bh/campanario-01','bh/campanario-10','bh/campanario-06','bh/campanario-07','bh/campanario-08','bh/campanario-09','bh/campanario-03','bh/campanario-04','bh/campanario-05','bh/campanario-11','bh/campanario-12','bh/campanario-13','bh/campanario-14'] },
-  { dest:true, t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'half',
+  { dest:2, t:'Apolo 25', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'half',
     d:'Edificio residencial entre medianeras. Modelo de arquitectura, estructura e instalaciones, con detalles constructivos y documentación ejecutiva.',
     alcance:'Modelado multidisciplinar · Detalles',
     imgs:['bh/a25-01','bh/a25-02','bh/a25-03','bh/a25-04','bh/a25-05','bh/a25-06','bh/a25-07','bh/a25-08','bh/a25-09','bh/a25-10','bh/a25-11','bh/a25-12','bh/a25-13','bh/a25-14'] },
-  { dest:true, t:'Hangar Oficinas', c:'Nave industrial y oficinas · DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
+  { t:'Hangar Oficinas', c:'Nave industrial y oficinas · DOTT + BIM WORK', tags:['ARQ','MEP'], size:'half',
     d:'Nave industrial con oficinas, desarrollada en colaboración con DOTT: modelo de arquitectura, implantación y documentación de instalaciones.',
     alcance:'Colaboración · Modelado · Documentación',
     imgs:['bh/techaarg-nave-01','bh/techaarg-nave-02'] },
-  { dest:true, t:'Edificio Verona', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'half',
+  { dest:4, t:'Edificio Verona', c:'Edificio de viviendas', tags:['ARQ','EST','MEP','EDI'], size:'half',
     d:'Torre de viviendas modelada en todas sus disciplinas: arquitectura, estructura e instalaciones sanitarias con planos de recorridos y verticales.',
     alcance:'Modelado multidisciplinar · Documentación MEP',
     imgs:['bh/verona-01','bh/verona-02','bh/verona-03','bh/verona-04','bh/verona-05','bh/verona-06','bh/verona-07','bh/verona-08','bh/verona-09','bh/verona-10','bh/verona-11','bh/verona-12','bh/verona-13','bh/verona-14'] },
@@ -300,7 +301,7 @@ const PROYECTOS = [
     d:'Edificio de pocas plantas documentado desde el modelo: plantas, cortes, planillas e instalaciones.',
     alcance:'Modelado · Documentación',
     imgs:['bh/edificio-pequeno-06','bh/edificio-pequeno-10','bh/edificio-pequeno-01','bh/edificio-pequeno-02','bh/edificio-pequeno-03','bh/edificio-pequeno-04','bh/edificio-pequeno-05','bh/edificio-pequeno-07','bh/edificio-pequeno-08','bh/edificio-pequeno-09','bh/edificio-pequeno-11','bh/edificio-pequeno-12'] },
-  { t:'Casa Gómez', c:'Vivienda unifamiliar', tags:['ARQ','EST','MEP','VIV'], size:'',
+  { dest:3, t:'Casa Gómez', c:'Vivienda unifamiliar', tags:['ARQ','EST','MEP','VIV'], size:'',
     d:'Vivienda de dos plantas modelada en todas sus disciplinas: arquitectura, estructura metálica y de hormigón e instalaciones sanitarias, con documentación completa de plantas, cortes y vistas.',
     alcance:'Modelado integral · Coordinación · Documentación',
     imgs:['bh/casa-gomez-01','bh/casa-gomez-02','bh/casa-gomez-04','bh/casa-gomez-05','bh/casa-gomez-06','bh/casa-gomez-07','bh/casa-gomez-08','bh/casa-gomez-09','bh/casa-gomez-10','bh/casa-gomez-11','bh/casa-gomez-12','bh/casa-gomez-13','bh/casa-gomez-14','bh/casa-gomez-03','casa'] },
@@ -561,6 +562,7 @@ if (svcM) {
 const grid = $('#projects');
 if (grid) {
   const lista = PROYECTOS.map((p, i) => ({p, i})).filter(x => grid.dataset.only !== 'destacados' || x.p.dest);
+  if (grid.dataset.only === 'destacados') lista.sort((a, b) => a.p.dest - b.p.dest);
   grid.innerHTML = lista.map(({p, i}) => `
     <article class="pj rv ${p.size}" data-i="${i}" data-tags="${p.tags.join(' ')}">
       <div class="ph"><img src="${thumb(p.imgs[0])}" alt="${p.t}" loading="lazy"></div>
